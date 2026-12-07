@@ -1,4 +1,4 @@
-package com.example.eam.ui.obd
+package com.example.eam.ui.basic
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -8,7 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.example.kotlin_cern_light_offline_rewrite.repository.WorkOrderRepository
 
-private enum class ObdScreen {
+private enum class BasicScreen {
     LOGIN,
     HOME,
     CREATE_DEFECT,
@@ -19,9 +19,9 @@ private enum class ObdScreen {
 }
 
 @Composable
-fun ObdScannerApp() {
+fun BasicEamApp() {
     val repository = remember { WorkOrderRepository() }
-    var currentScreen by remember { mutableStateOf(ObdScreen.LOGIN) }
+    var currentScreen by remember { mutableStateOf(BasicScreen.LOGIN) }
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var organization by remember { mutableStateOf("*") }
@@ -40,9 +40,9 @@ fun ObdScannerApp() {
 
     val localWorkOrders by repository.storage.workOrders.collectAsState()
 
-    ObdTheme {
+    BasicTheme {
         when (currentScreen) {
-            ObdScreen.LOGIN -> ObdLoginScreen(
+            BasicScreen.LOGIN -> BasicLoginScreen(
                 repository = repository,
                 onLoginSuccess = { user, pass, org, ten, online ->
                     username = user
@@ -50,41 +50,41 @@ fun ObdScannerApp() {
                     organization = org
                     tenant = ten
                     isOnline = online
-                    currentScreen = ObdScreen.HOME
+                    currentScreen = BasicScreen.HOME
                 }
             )
-            ObdScreen.HOME -> ObdHomeScreen(
+            BasicScreen.HOME -> BasicHomeScreen(
                 username = username,
                 isOnline = isOnline,
                 localWorkOrderCount = localWorkOrders.size,
-                onCreateDefect = { currentScreen = ObdScreen.CREATE_DEFECT },
-                onCreateWorkOrder = { currentScreen = ObdScreen.CREATE_WORK_ORDER },
-                onRetrieveWorkOrders = { currentScreen = ObdScreen.RETRIEVE_WORK_ORDERS },
+                onCreateDefect = { currentScreen = BasicScreen.CREATE_DEFECT },
+                onCreateWorkOrder = { currentScreen = BasicScreen.CREATE_WORK_ORDER },
+                onRetrieveWorkOrders = { currentScreen = BasicScreen.RETRIEVE_WORK_ORDERS },
                 onLogout = {
                     username = ""
                     password = ""
                     isOnline = false
-                    currentScreen = ObdScreen.LOGIN
+                    currentScreen = BasicScreen.LOGIN
                 }
             )
-            ObdScreen.CREATE_DEFECT -> ObdCreateDefectScreen(
+            BasicScreen.CREATE_DEFECT -> BasicCreateDefectScreen(
                 repository = repository,
                 username = username,
                 isOnline = isOnline,
                 onSelectNcr = { code ->
                     selectedNcrCode = code
-                    currentScreen = ObdScreen.NCR_DETAIL
+                    currentScreen = BasicScreen.NCR_DETAIL
                 },
-                onBack = { currentScreen = ObdScreen.HOME }
+                onBack = { currentScreen = BasicScreen.HOME }
             )
-            ObdScreen.CREATE_WORK_ORDER -> ObdCreateWorkOrderScreen(
+            BasicScreen.CREATE_WORK_ORDER -> BasicCreateWorkOrderScreen(
                 repository = repository,
                 username = username,
                 organization = organization,
                 isOnline = isOnline,
-                onBack = { currentScreen = ObdScreen.HOME }
+                onBack = { currentScreen = BasicScreen.HOME }
             )
-            ObdScreen.RETRIEVE_WORK_ORDERS -> ObdRetrieveWorkOrdersScreen(
+            BasicScreen.RETRIEVE_WORK_ORDERS -> BasicRetrieveWorkOrdersScreen(
                 repository = repository,
                 username = username,
                 password = password,
@@ -93,35 +93,35 @@ fun ObdScannerApp() {
                 isOnline = isOnline,
                 onSelectWorkOrder = { code ->
                     selectedWorkOrderCode = code
-                    currentScreen = ObdScreen.WORK_ORDER_DETAIL
+                    currentScreen = BasicScreen.WORK_ORDER_DETAIL
                 },
-                onBack = { currentScreen = ObdScreen.HOME }
+                onBack = { currentScreen = BasicScreen.HOME }
             )
-            ObdScreen.WORK_ORDER_DETAIL -> ObdWorkOrderDetailScreen(
+            BasicScreen.WORK_ORDER_DETAIL -> BasicWorkOrderDetailScreen(
                 repository = repository,
                 workOrderCode = selectedWorkOrderCode,
                 currentUser = username,
                 isOnline = isOnline,
                 onOpenWorkOrder = { code ->
                     selectedWorkOrderCode = code
-                    currentScreen = ObdScreen.WORK_ORDER_DETAIL
+                    currentScreen = BasicScreen.WORK_ORDER_DETAIL
                 },
                 onOpenNcr = { code ->
                     selectedNcrCode = code
-                    currentScreen = ObdScreen.NCR_DETAIL
+                    currentScreen = BasicScreen.NCR_DETAIL
                 },
-                onBack = { currentScreen = ObdScreen.RETRIEVE_WORK_ORDERS }
+                onBack = { currentScreen = BasicScreen.RETRIEVE_WORK_ORDERS }
             )
-            ObdScreen.NCR_DETAIL -> ObdNcrDetailScreen(
+            BasicScreen.NCR_DETAIL -> BasicNcrDetailScreen(
                 repository = repository,
                 ncrCode = selectedNcrCode,
                 currentUser = username,
                 isOnline = isOnline,
                 onOpenWorkOrder = { code ->
                     selectedWorkOrderCode = code
-                    currentScreen = ObdScreen.WORK_ORDER_DETAIL
+                    currentScreen = BasicScreen.WORK_ORDER_DETAIL
                 },
-                onBack = { currentScreen = ObdScreen.CREATE_DEFECT }
+                onBack = { currentScreen = BasicScreen.CREATE_DEFECT }
             )
         }
     }

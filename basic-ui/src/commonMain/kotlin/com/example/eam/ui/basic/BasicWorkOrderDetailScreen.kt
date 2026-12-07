@@ -1,4 +1,4 @@
-package com.example.eam.ui.obd
+package com.example.eam.ui.basic
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -47,7 +47,7 @@ import com.example.kotlin_cern_light_offline_rewrite.repository.WorkOrderReposit
 import com.example.kotlin_cern_light_offline_rewrite.storage.LookupProvider
 import kotlinx.coroutines.launch
 
-private enum class ObdWoSection(val label: String) {
+private enum class BasicWoSection(val label: String) {
     ALL("ALL"),
     GENERAL("GENERAL"),
     CHECKLISTS("CHECKLISTS"),
@@ -62,7 +62,7 @@ private enum class ObdWoSection(val label: String) {
 }
 
 @Composable
-fun ObdWorkOrderDetailScreen(
+fun BasicWorkOrderDetailScreen(
     repository: WorkOrderRepository,
     workOrderCode: String,
     currentUser: String,
@@ -95,7 +95,7 @@ fun ObdWorkOrderDetailScreen(
         { scope.launch { runCatching { LookupProvider.refreshAllFromServer(repository.apiClient) } } }
     } else null
 
-    var activeSection by remember { mutableStateOf(ObdWoSection.ALL) }
+    var activeSection by remember { mutableStateOf(BasicWoSection.ALL) }
     var description by remember(workOrderCode, wo?.description) { mutableStateOf(wo?.description.orEmpty()) }
     var equipmentCode by remember(workOrderCode, wo?.equipmentCode) { mutableStateOf(wo?.equipmentCode.orEmpty()) }
     var department by remember(workOrderCode, wo?.department) { mutableStateOf(wo?.department.orEmpty()) }
@@ -156,12 +156,12 @@ fun ObdWorkOrderDetailScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObdColors.Chassis)
+            .background(BasicColors.Chassis)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        ObdTopBar(
+        BasicTopBar(
             title = "WORK ORDER ${workOrderCode.ifBlank { "(LOCAL)" }}",
             subtitle = if (isLoading) "SYNCING DETAILS..." else "WORK ORDER DETAIL",
             isOnline = isOnline,
@@ -169,7 +169,7 @@ fun ObdWorkOrderDetailScreen(
         )
 
         if (wo == null) {
-            ObdStatusBanner(message = "Work order '$workOrderCode' not found in local cache.", isError = true)
+            BasicStatusBanner(message = "Work order '$workOrderCode' not found in local cache.", isError = true)
             return@Column
         }
 
@@ -180,11 +180,11 @@ fun ObdWorkOrderDetailScreen(
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            ObdWoSection.entries.forEach { sec ->
+            BasicWoSection.entries.forEach { sec ->
                 val selected = activeSection == sec
                 OutlinedButton(
                     onClick = { activeSection = sec },
-                    border = BorderStroke(1.5.dp, if (selected) ObdColors.Amber else ObdColors.Bezel),
+                    border = BorderStroke(1.5.dp, if (selected) BasicColors.Amber else BasicColors.Bezel),
                     shape = RoundedCornerShape(4.dp)
                 ) {
                     Text(
@@ -192,57 +192,57 @@ fun ObdWorkOrderDetailScreen(
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
-                        color = if (selected) ObdColors.Amber else ObdColors.TextMuted
+                        color = if (selected) BasicColors.Amber else BasicColors.TextMuted
                     )
                 }
             }
         }
 
         if (statusMessage != null) {
-            ObdStatusBanner(message = statusMessage!!, isError = isError, isSuccess = !isError)
+            BasicStatusBanner(message = statusMessage!!, isError = isError, isSuccess = !isError)
         }
 
-        fun show(sec: ObdWoSection): Boolean = activeSection == ObdWoSection.ALL || activeSection == sec
+        fun show(sec: BasicWoSection): Boolean = activeSection == BasicWoSection.ALL || activeSection == sec
 
-        if (show(ObdWoSection.GENERAL)) {
-            ObdPanel(title = "GENERAL / DETAILS / SCHEDULING") {
+        if (show(BasicWoSection.GENERAL)) {
+            BasicPanel(title = "GENERAL / DETAILS / SCHEDULING") {
                 DetailRow("CODE", wo.code)
                 DetailRow("ORG", wo.organization.ifBlank { "*" })
-                ObdField(
+                BasicField(
                     label = "DESCRIPTION *",
                     value = description,
                     onValueChange = { description = it; statusMessage = null },
                     placeholder = "Work order description"
                 )
-                ObdLookupField("EQUIPMENT", equipmentCode, { equipmentCode = it }, equipmentOptions, "e.g. EQ-1001", refreshLovs)
-                ObdLookupField("DEPARTMENT", department, { department = it }, departments, "e.g. MAINT", refreshLovs)
-                ObdLookupField("STATUS", status, { status = it; statusMessage = null }, woStatuses, "R / IP / C", refreshLovs)
+                BasicLookupField("EQUIPMENT", equipmentCode, { equipmentCode = it }, equipmentOptions, "e.g. EQ-1001", refreshLovs)
+                BasicLookupField("DEPARTMENT", department, { department = it }, departments, "e.g. MAINT", refreshLovs)
+                BasicLookupField("STATUS", status, { status = it; statusMessage = null }, woStatuses, "R / IP / C", refreshLovs)
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("R", "IP", "C").forEach { code ->
                         OutlinedButton(
                             onClick = { status = code; statusMessage = null },
-                            border = BorderStroke(1.dp, if (status == code) ObdColors.Amber else ObdColors.Bezel),
+                            border = BorderStroke(1.dp, if (status == code) BasicColors.Amber else BasicColors.Bezel),
                             shape = RoundedCornerShape(4.dp)
                         ) {
                             Text(
                                 text = code,
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
-                                color = if (status == code) ObdColors.Amber else ObdColors.TextPrimary
+                                color = if (status == code) BasicColors.Amber else BasicColors.TextPrimary
                             )
                         }
                     }
                 }
-                ObdLookupField("PRIORITY", priority, { priority = it }, priorities, "HIGH / MED / LOW", refreshLovs)
-                ObdLookupField("TYPE", woType, { woType = it }, woTypes, "PM / CM / BR", refreshLovs)
-                ObdLookupField("STANDARD WO", standardWo, { standardWo = it }, standardWos, "Standard WO", refreshLovs)
-                ObdField("SCHEDULED START", schedStart, { schedStart = it }, "YYYY-MM-DD")
-                ObdField("SCHEDULED END", schedEnd, { schedEnd = it }, "YYYY-MM-DD")
-                ObdLookupField("ASSIGNED TO", assignedTo, { assignedTo = it }, employees, currentUser.uppercase(), refreshLovs)
+                BasicLookupField("PRIORITY", priority, { priority = it }, priorities, "HIGH / MED / LOW", refreshLovs)
+                BasicLookupField("TYPE", woType, { woType = it }, woTypes, "PM / CM / BR", refreshLovs)
+                BasicLookupField("STANDARD WO", standardWo, { standardWo = it }, standardWos, "Standard WO", refreshLovs)
+                BasicField("SCHEDULED START", schedStart, { schedStart = it }, "YYYY-MM-DD")
+                BasicField("SCHEDULED END", schedEnd, { schedEnd = it }, "YYYY-MM-DD")
+                BasicLookupField("ASSIGNED TO", assignedTo, { assignedTo = it }, employees, currentUser.uppercase(), refreshLovs)
 
-                ObdPrimaryButton(
+                BasicPrimaryButton(
                     text = if (isOnline) "SAVE & SYNC" else "SAVE OFFLINE",
-                    accentColor = ObdColors.Green,
+                    accentColor = BasicColors.Green,
                     onClick = {
                         val invalid = buildList {
                             if (!isLovValueValid(equipmentCode, equipmentOptions)) add("EQUIPMENT")
@@ -256,7 +256,7 @@ fun ObdWorkOrderDetailScreen(
                         if (invalid.isNotEmpty()) {
                             isError = true
                             statusMessage = "INVALID LOV VALUE(S): ${invalid.joinToString(", ")}"
-                            return@ObdPrimaryButton
+                            return@BasicPrimaryButton
                         }
                         val updated = wo.copy(
                             description = description.trim().ifBlank { wo.description },
@@ -280,15 +280,15 @@ fun ObdWorkOrderDetailScreen(
             }
         }
 
-        if (show(ObdWoSection.CHECKLISTS)) {
+        if (show(BasicWoSection.CHECKLISTS)) {
             val totalChk = wo.activities.sumOf { it.checklists.size }
             val doneChk = wo.activities.sumOf { it.checklists.count { c -> c.completed } }
-            ObdPanel(title = "ACTIVITIES & CHECKLISTS ($doneChk/$totalChk)") {
+            BasicPanel(title = "ACTIVITIES & CHECKLISTS ($doneChk/$totalChk)") {
                 if (wo.activities.isEmpty()) {
-                    Text("No activities or checklist items.", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.TextMuted)
-                    ObdPrimaryButton(
+                    Text("No activities or checklist items.", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.TextMuted)
+                    BasicPrimaryButton(
                         text = "+ ADD DEFAULT ACTIVITY & CHECKLISTS",
-                        accentColor = ObdColors.Cyan,
+                        accentColor = BasicColors.Cyan,
                         onClick = {
                             val defaultAct = Activity(
                                 activityCode = "10",
@@ -312,10 +312,10 @@ fun ObdWorkOrderDetailScreen(
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
-                            color = ObdColors.Cyan
+                            color = BasicColors.Cyan
                         )
                         act.checklists.forEach { chk ->
-                            ObdChecklistRow(
+                            BasicChecklistRow(
                                 chk = chk,
                                 onUpdate = { completed, yesNo, num, finding ->
                                     repository.saveChecklistResult(wo.code, act.activityCode, chk.sequence, completed, yesNo, num, finding, currentUser)
@@ -333,14 +333,14 @@ fun ObdWorkOrderDetailScreen(
             }
         }
 
-        if (show(ObdWoSection.LABOR)) {
-            ObdPanel(title = "BOOK LABOR") {
-                ObdLookupField("PERSON", laborPerson, { laborPerson = it }, employees, currentUser.uppercase(), refreshLovs)
-                ObdField("HOURS", laborHours, { laborHours = it }, "1.0", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                ObdLookupField("TRADE", laborTrade, { laborTrade = it }, trades, "MECH", refreshLovs)
-                ObdPrimaryButton(
+        if (show(BasicWoSection.LABOR)) {
+            BasicPanel(title = "BOOK LABOR") {
+                BasicLookupField("PERSON", laborPerson, { laborPerson = it }, employees, currentUser.uppercase(), refreshLovs)
+                BasicField("HOURS", laborHours, { laborHours = it }, "1.0", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                BasicLookupField("TRADE", laborTrade, { laborTrade = it }, trades, "MECH", refreshLovs)
+                BasicPrimaryButton(
                     text = "BOOK LABOR HOURS",
-                    accentColor = ObdColors.Amber,
+                    accentColor = BasicColors.Amber,
                     onClick = {
                         val h = laborHours.toDoubleOrNull() ?: 1.0
                         repository.bookLabor(
@@ -361,18 +361,18 @@ fun ObdWorkOrderDetailScreen(
             }
         }
 
-        if (show(ObdWoSection.PARTS)) {
+        if (show(BasicWoSection.PARTS)) {
             val defaultAct = if (wo.activities.size == 1) wo.activities.first().activityCode else "10"
             val lotOptions = remember(usagePartCode, usageTxType, lotsMap) {
                 LookupProvider.getPartUsageLotOptions(repository.storage, usagePartCode.trim().ifBlank { null }, usageTxType)
             }
-            ObdPanel(title = "PART USAGE (${wo.partUsages.size})") {
+            BasicPanel(title = "PART USAGE (${wo.partUsages.size})") {
                 wo.partUsages.forEach { u ->
                     Text(
                         text = "${u.transactionType}: ${u.partCode} x${u.quantity} (Store: ${u.storeCode.ifBlank { "-" }})",
                         fontFamily = FontFamily.Monospace,
                         fontSize = 11.sp,
-                        color = ObdColors.TextPrimary
+                        color = BasicColors.TextPrimary
                     )
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -380,22 +380,22 @@ fun ObdWorkOrderDetailScreen(
                         val active = usageTxType == mode
                         OutlinedButton(
                             onClick = { usageTxType = mode },
-                            border = BorderStroke(1.5.dp, if (active) ObdColors.Amber else ObdColors.Bezel),
+                            border = BorderStroke(1.5.dp, if (active) BasicColors.Amber else BasicColors.Bezel),
                             shape = RoundedCornerShape(4.dp),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text(mode, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = if (active) ObdColors.Amber else ObdColors.TextMuted)
+                            Text(mode, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = if (active) BasicColors.Amber else BasicColors.TextMuted)
                         }
                     }
                 }
-                ObdLookupField("PART CODE", usagePartCode, { usagePartCode = it }, partOptions, "e.g. PART-01", refreshLovs)
-                ObdLookupField("LOT", usageLotCode, { usageLotCode = it }, lotOptions, "Lot code", refreshLovs)
-                ObdLookupField("STORE", usageStore, { usageStore = it }, stores, "MAIN", refreshLovs)
-                ObdField("BIN", usageBin, { usageBin = it }, "Bin")
-                ObdField("QTY", usageQty, { usageQty = it }, "1", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                ObdPrimaryButton(
+                BasicLookupField("PART CODE", usagePartCode, { usagePartCode = it }, partOptions, "e.g. PART-01", refreshLovs)
+                BasicLookupField("LOT", usageLotCode, { usageLotCode = it }, lotOptions, "Lot code", refreshLovs)
+                BasicLookupField("STORE", usageStore, { usageStore = it }, stores, "MAIN", refreshLovs)
+                BasicField("BIN", usageBin, { usageBin = it }, "Bin")
+                BasicField("QTY", usageQty, { usageQty = it }, "1", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                BasicPrimaryButton(
                     text = "SUBMIT PART TRANSACTION",
-                    accentColor = ObdColors.Cyan,
+                    accentColor = BasicColors.Cyan,
                     enabled = usagePartCode.isNotBlank(),
                     onClick = {
                         val qty = usageQty.toDoubleOrNull() ?: 1.0
@@ -424,26 +424,26 @@ fun ObdWorkOrderDetailScreen(
             }
         }
 
-        if (show(ObdWoSection.COSTS)) {
-            ObdPanel(title = "ADDITIONAL COSTS (${wo.additionalCosts.size})") {
+        if (show(BasicWoSection.COSTS)) {
+            BasicPanel(title = "ADDITIONAL COSTS (${wo.additionalCosts.size})") {
                 wo.additionalCosts.forEach { ac ->
                     Text(
                         text = "${ac.costDescription}: ${ac.quantity} x ${ac.cost} (${ac.costType})",
                         fontFamily = FontFamily.Monospace,
                         fontSize = 11.sp,
-                        color = ObdColors.TextPrimary
+                        color = BasicColors.TextPrimary
                     )
                 }
-                ObdField("COST DESCRIPTION *", costDesc, { costDesc = it }, "Tooling / service")
-                ObdField("COST TYPE", costType, { costType = it }, "MISC")
-                ObdField("QTY", costQty, { costQty = it }, "1", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                ObdField("AMOUNT", costAmount, { costAmount = it }, "0.00", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                ObdPrimaryButton(
+                BasicField("COST DESCRIPTION *", costDesc, { costDesc = it }, "Tooling / service")
+                BasicField("COST TYPE", costType, { costType = it }, "MISC")
+                BasicField("QTY", costQty, { costQty = it }, "1", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                BasicField("AMOUNT", costAmount, { costAmount = it }, "0.00", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                BasicPrimaryButton(
                     text = "ADD ADDITIONAL COST",
-                    accentColor = ObdColors.Amber,
+                    accentColor = BasicColors.Amber,
                     enabled = costDesc.isNotBlank() && costAmount.toDoubleOrNull() != null,
                     onClick = {
-                        val amt = costAmount.toDoubleOrNull() ?: return@ObdPrimaryButton
+                        val amt = costAmount.toDoubleOrNull() ?: return@BasicPrimaryButton
                         repository.addAdditionalCost(
                             wo.code,
                             AdditionalCost(
@@ -467,18 +467,18 @@ fun ObdWorkOrderDetailScreen(
             }
         }
 
-        if (show(ObdWoSection.METERS)) {
-            ObdPanel(title = "METER READINGS") {
-                ObdField("METER NAME", meterName, { meterName = it }, "MTR-01")
-                ObdField("READING VALUE", meterVal, { meterVal = it }, "0.0", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                ObdField("UOM", meterUom, { meterUom = it }, "HRS / KM")
-                ObdPrimaryButton(
+        if (show(BasicWoSection.METERS)) {
+            BasicPanel(title = "METER READINGS") {
+                BasicField("METER NAME", meterName, { meterName = it }, "MTR-01")
+                BasicField("READING VALUE", meterVal, { meterVal = it }, "0.0", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                BasicField("UOM", meterUom, { meterUom = it }, "HRS / KM")
+                BasicPrimaryButton(
                     text = "RECORD READING",
-                    accentColor = ObdColors.Cyan,
+                    accentColor = BasicColors.Cyan,
                     enabled = meterVal.toDoubleOrNull() != null && !wo.equipmentCode.isNullOrBlank(),
                     onClick = {
-                        val r = meterVal.toDoubleOrNull() ?: return@ObdPrimaryButton
-                        val eq = wo.equipmentCode ?: return@ObdPrimaryButton
+                        val r = meterVal.toDoubleOrNull() ?: return@BasicPrimaryButton
+                        val eq = wo.equipmentCode ?: return@BasicPrimaryButton
                         repository.addMeterReading(
                             MeterReading(
                                 equipmentCode = eq,
@@ -498,25 +498,25 @@ fun ObdWorkOrderDetailScreen(
             }
         }
 
-        if (show(ObdWoSection.WATCH)) {
-            ObdPanel(title = "WATCHLIST (${wo.watchers.size})") {
+        if (show(BasicWoSection.WATCH)) {
+            BasicPanel(title = "WATCHLIST (${wo.watchers.size})") {
                 wo.watchers.forEach { w ->
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("${w.userCode} (${w.userDesc})", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.TextPrimary)
+                        Text("${w.userCode} (${w.userDesc})", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.TextPrimary)
                         Text(
                             text = "[REMOVE]",
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.sp,
-                            color = ObdColors.Red,
+                            color = BasicColors.Red,
                             modifier = Modifier.clickable { repository.removeWatcher(wo.code, w.userCode) }
                         )
                     }
                 }
-                ObdLookupField("ADD WATCHER", watcherUser, { watcherUser = it }, employees, currentUser.uppercase(), refreshLovs)
-                ObdPrimaryButton(
+                BasicLookupField("ADD WATCHER", watcherUser, { watcherUser = it }, employees, currentUser.uppercase(), refreshLovs)
+                BasicPrimaryButton(
                     text = "SUBSCRIBE WATCHER",
-                    accentColor = ObdColors.Cyan,
+                    accentColor = BasicColors.Cyan,
                     enabled = watcherUser.isNotBlank(),
                     onClick = {
                         val code = watcherUser.trim().uppercase()
@@ -529,15 +529,15 @@ fun ObdWorkOrderDetailScreen(
             }
         }
 
-        if (show(ObdWoSection.NCRS)) {
+        if (show(BasicWoSection.NCRS)) {
             val relatedNcrs = remember(ncrsMap, wo.code, wo.equipmentCode) {
                 ncrsMap.values.filter {
                     it.workOrderCode == wo.code || (!wo.equipmentCode.isNullOrBlank() && it.equipmentCode == wo.equipmentCode)
                 }
             }
-            ObdPanel(title = "NON-CONFORMITIES (${relatedNcrs.size})") {
+            BasicPanel(title = "NON-CONFORMITIES (${relatedNcrs.size})") {
                 if (relatedNcrs.isEmpty()) {
-                    Text("No NCRs linked to this Work Order or Equipment.", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.TextMuted)
+                    Text("No NCRs linked to this Work Order or Equipment.", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.TextMuted)
                 } else {
                     relatedNcrs.forEach { ncr ->
                         Row(
@@ -547,32 +547,32 @@ fun ObdWorkOrderDetailScreen(
                                 .padding(vertical = 4.dp),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Text("${ncr.code}: ${ncr.description}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.Amber)
-                            Text("[OPEN >]", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = ObdColors.Cyan)
+                            Text("${ncr.code}: ${ncr.description}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.Amber)
+                            Text("[OPEN >]", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = BasicColors.Cyan)
                         }
                     }
                 }
             }
         }
 
-        if (show(ObdWoSection.COMMENTS)) {
+        if (show(BasicWoSection.COMMENTS)) {
             val evntComments = remember(entityCommentsList, wo.code) {
                 entityCommentsList.filter { it.entityType == "EVNT" && it.entityCode == wo.code }
             }
-            ObdPanel(title = "COMMENTS (${maxOf(wo.comments.size, evntComments.size)})") {
+            BasicPanel(title = "COMMENTS (${maxOf(wo.comments.size, evntComments.size)})") {
                 if (evntComments.isNotEmpty()) {
                     evntComments.forEach { c ->
-                        Text("[${c.user.ifBlank { "-" }}] ${c.text}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.TextPrimary)
+                        Text("[${c.user.ifBlank { "-" }}] ${c.text}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.TextPrimary)
                     }
                 } else {
                     wo.comments.forEach { c ->
-                        Text("[${c.user.ifBlank { "-" }}] ${c.text}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.TextPrimary)
+                        Text("[${c.user.ifBlank { "-" }}] ${c.text}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.TextPrimary)
                     }
                 }
-                ObdField("ADD COMMENT", commentText, { commentText = it }, "Enter note...")
-                ObdPrimaryButton(
+                BasicField("ADD COMMENT", commentText, { commentText = it }, "Enter note...")
+                BasicPrimaryButton(
                     text = "POST COMMENT",
-                    accentColor = ObdColors.Cyan,
+                    accentColor = BasicColors.Cyan,
                     enabled = commentText.isNotBlank(),
                     onClick = {
                         repository.addComment(wo.code, commentText.trim())
@@ -585,10 +585,10 @@ fun ObdWorkOrderDetailScreen(
             }
         }
 
-        if (show(ObdWoSection.CUSTOM) && customFields.isNotEmpty()) {
-            ObdPanel(title = "CUSTOM FIELDS (${customFields.size})") {
+        if (show(BasicWoSection.CUSTOM) && customFields.isNotEmpty()) {
+            BasicPanel(title = "CUSTOM FIELDS (${customFields.size})") {
                 customFields.forEachIndexed { idx, cf ->
-                    ObdField(
+                    BasicField(
                         label = cf.label,
                         value = cf.value,
                         onValueChange = { newVal ->
@@ -602,10 +602,10 @@ fun ObdWorkOrderDetailScreen(
 }
 
 @Composable
-private fun ObdPanel(title: String, content: @Composable () -> Unit) {
+private fun BasicPanel(title: String, content: @Composable () -> Unit) {
     Surface(
-        color = ObdColors.Panel,
-        border = BorderStroke(2.dp, ObdColors.Bezel),
+        color = BasicColors.Panel,
+        border = BorderStroke(2.dp, BasicColors.Bezel),
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -618,7 +618,7 @@ private fun ObdPanel(title: String, content: @Composable () -> Unit) {
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
-                color = ObdColors.Amber
+                color = BasicColors.Amber
             )
             content()
         }
@@ -626,7 +626,7 @@ private fun ObdPanel(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ObdChecklistRow(
+private fun BasicChecklistRow(
     chk: ChecklistItem,
     onUpdate: (completed: Boolean, yesNo: String?, num: Double?, finding: String?) -> Unit,
     onCreateFollowUp: () -> Unit,
@@ -636,8 +636,8 @@ private fun ObdChecklistRow(
     var findingInput by remember(chk.finding) { mutableStateOf(chk.finding ?: "") }
 
     Surface(
-        color = ObdColors.Chassis,
-        border = BorderStroke(1.dp, ObdColors.Bezel),
+        color = BasicColors.Chassis,
+        border = BorderStroke(1.dp, BasicColors.Bezel),
         shape = RoundedCornerShape(4.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -647,7 +647,7 @@ private fun ObdChecklistRow(
                     text = "${chk.sequence}. ${chk.description}",
                     fontFamily = FontFamily.Monospace,
                     fontSize = 12.sp,
-                    color = ObdColors.TextPrimary,
+                    color = BasicColors.TextPrimary,
                     modifier = Modifier.weight(1f)
                 )
                 if (chk.completed) {
@@ -656,7 +656,7 @@ private fun ObdChecklistRow(
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
                         fontSize = 10.sp,
-                        color = if (chk.syncStatus == SyncStatus.SYNCED) ObdColors.Green else ObdColors.Amber
+                        color = if (chk.syncStatus == SyncStatus.SYNCED) BasicColors.Green else BasicColors.Amber
                     )
                 }
             }
@@ -665,22 +665,22 @@ private fun ObdChecklistRow(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(
                             onClick = { onUpdate(true, "Y", null, chk.finding) },
-                            border = BorderStroke(1.dp, if (chk.yesNo == "Y") ObdColors.Green else ObdColors.Bezel),
+                            border = BorderStroke(1.dp, if (chk.yesNo == "Y") BasicColors.Green else BasicColors.Bezel),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("YES/PASS", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = if (chk.yesNo == "Y") ObdColors.Green else ObdColors.TextMuted)
+                            Text("YES/PASS", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = if (chk.yesNo == "Y") BasicColors.Green else BasicColors.TextMuted)
                         }
                         OutlinedButton(
                             onClick = { onUpdate(true, "N", null, chk.finding) },
-                            border = BorderStroke(1.dp, if (chk.yesNo == "N") ObdColors.Red else ObdColors.Bezel),
+                            border = BorderStroke(1.dp, if (chk.yesNo == "N") BasicColors.Red else BasicColors.Bezel),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("NO/FAIL", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = if (chk.yesNo == "N") ObdColors.Red else ObdColors.TextMuted)
+                            Text("NO/FAIL", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = if (chk.yesNo == "N") BasicColors.Red else BasicColors.TextMuted)
                         }
                     }
                 }
                 chk.type == "02" || chk.type == "04" -> {
-                    ObdField(
+                    BasicField(
                         label = "MEASUREMENT ${chk.uom?.let { "($it)" } ?: ""}",
                         value = numInput,
                         onValueChange = {
@@ -691,9 +691,9 @@ private fun ObdChecklistRow(
                     )
                 }
                 else -> {
-                    ObdField("FINDING", findingInput, { findingInput = it }, "Notes")
+                    BasicField("FINDING", findingInput, { findingInput = it }, "Notes")
                     OutlinedButton(onClick = { onUpdate(findingInput.isNotBlank(), null, null, findingInput) }) {
-                        Text("SAVE FINDING", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = ObdColors.Cyan)
+                        Text("SAVE FINDING", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = BasicColors.Cyan)
                     }
                 }
             }
@@ -703,12 +703,12 @@ private fun ObdChecklistRow(
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
-                    color = ObdColors.Cyan,
+                    color = BasicColors.Cyan,
                     modifier = Modifier.clickable { onOpenFollowUp(chk.followUpWoCode!!) }
                 )
             } else {
                 OutlinedButton(onClick = onCreateFollowUp) {
-                    Text("+ FOLLOW-UP WO", fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = ObdColors.Amber)
+                    Text("+ FOLLOW-UP WO", fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = BasicColors.Amber)
                 }
             }
         }
@@ -725,14 +725,14 @@ private fun DetailRow(label: String, value: String) {
             text = label,
             fontFamily = FontFamily.Monospace,
             fontSize = 11.sp,
-            color = ObdColors.TextMuted
+            color = BasicColors.TextMuted
         )
         Text(
             text = value,
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
-            color = ObdColors.TextPrimary
+            color = BasicColors.TextPrimary
         )
     }
 }

@@ -1,4 +1,4 @@
-package com.example.eam.ui.obd
+package com.example.eam.ui.basic
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -27,7 +27,7 @@ import com.example.kotlin_cern_light_offline_rewrite.storage.LookupProvider
 import kotlinx.coroutines.launch
 
 @Composable
-fun ObdCreateWorkOrderScreen(
+fun BasicCreateWorkOrderScreen(
     repository: WorkOrderRepository,
     username: String,
     organization: String,
@@ -68,12 +68,12 @@ fun ObdCreateWorkOrderScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObdColors.Chassis)
+            .background(BasicColors.Chassis)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        ObdTopBar(
+        BasicTopBar(
             title = "CREATE WORK ORDER",
             subtitle = "WORK ORDER RECORD",
             isOnline = isOnline,
@@ -81,8 +81,8 @@ fun ObdCreateWorkOrderScreen(
         )
 
         Surface(
-            color = ObdColors.Panel,
-            border = BorderStroke(2.dp, ObdColors.Bezel),
+            color = BasicColors.Panel,
+            border = BorderStroke(2.dp, BasicColors.Bezel),
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -90,13 +90,13 @@ fun ObdCreateWorkOrderScreen(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                ObdField(
+                BasicField(
                     label = "DESCRIPTION *",
                     value = description,
                     onValueChange = { description = it; statusMessage = null },
                     placeholder = "Work order description"
                 )
-                ObdLookupField(
+                BasicLookupField(
                     label = "EQUIPMENT CODE",
                     value = equipmentCode,
                     onValueChange = { equipmentCode = it },
@@ -104,7 +104,7 @@ fun ObdCreateWorkOrderScreen(
                     placeholder = "e.g. PUMP-01",
                     onRefresh = refreshLovs
                 )
-                ObdLookupField(
+                BasicLookupField(
                     label = "DEPARTMENT",
                     value = department,
                     onValueChange = { department = it },
@@ -112,7 +112,7 @@ fun ObdCreateWorkOrderScreen(
                     placeholder = "e.g. MAINT",
                     onRefresh = refreshLovs
                 )
-                ObdLookupField(
+                BasicLookupField(
                     label = "LOCATION CODE",
                     value = locationCode,
                     onValueChange = { locationCode = it },
@@ -120,7 +120,7 @@ fun ObdCreateWorkOrderScreen(
                     placeholder = "e.g. BLDG-100",
                     onRefresh = refreshLovs
                 )
-                ObdLookupField(
+                BasicLookupField(
                     label = "TYPE",
                     value = type,
                     onValueChange = { type = it },
@@ -128,7 +128,7 @@ fun ObdCreateWorkOrderScreen(
                     placeholder = "PM / CM / BR",
                     onRefresh = refreshLovs
                 )
-                ObdLookupField(
+                BasicLookupField(
                     label = "STATUS",
                     value = status,
                     onValueChange = { status = it },
@@ -136,7 +136,7 @@ fun ObdCreateWorkOrderScreen(
                     placeholder = "R",
                     onRefresh = refreshLovs
                 )
-                ObdLookupField(
+                BasicLookupField(
                     label = "PRIORITY",
                     value = priority,
                     onValueChange = { priority = it },
@@ -144,7 +144,7 @@ fun ObdCreateWorkOrderScreen(
                     placeholder = "HIGH / MED / LOW",
                     onRefresh = refreshLovs
                 )
-                ObdLookupField(
+                BasicLookupField(
                     label = "ASSIGNED TO (EVT_PERSON)",
                     value = assignedTo,
                     onValueChange = { assignedTo = it },
@@ -154,16 +154,16 @@ fun ObdCreateWorkOrderScreen(
                 )
 
                 if (statusMessage != null) {
-                    ObdStatusBanner(
+                    BasicStatusBanner(
                         message = statusMessage!!,
                         isError = isError,
                         isSuccess = !isError
                     )
                 }
 
-                ObdPrimaryButton(
+                BasicPrimaryButton(
                     text = if (isSaving) "SAVING WORK ORDER..." else "SAVE WORK ORDER",
-                    accentColor = ObdColors.Amber,
+                    accentColor = BasicColors.Amber,
                     enabled = !isSaving && description.isNotBlank(),
                     onClick = {
                         val invalidFields = buildList {
@@ -178,7 +178,7 @@ fun ObdCreateWorkOrderScreen(
                         if (invalidFields.isNotEmpty()) {
                             isError = true
                             statusMessage = "INVALID LOV VALUE(S): ${invalidFields.joinToString(", ")}"
-                            return@ObdPrimaryButton
+                            return@BasicPrimaryButton
                         }
                         isSaving = true
                         statusMessage = null

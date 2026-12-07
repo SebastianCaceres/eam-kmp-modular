@@ -14,8 +14,8 @@ It runs on **Desktop (JVM)**, **Android**, and **iOS** from a shared codebase, s
 | :--- | :--- |
 | `:eam-wire` | Generated `@Serializable` `xmlutil` SOAP wire models (gitignored; see [WIRE_GENERATION.md](WIRE_GENERATION.md)). |
 | `:eam-core` | Domain models, SOAP & OIDC clients, offline storage, outbox sync engine, and repositories. |
-| `:ui-obd` | Compose Multiplatform OBD-II Scanner UI for Work Orders and Non-Conformities (NCRs). |
-| `:desktopApp` | Desktop JVM app (`480×820` scanner window). |
+| `:basic-ui` | Compose Multiplatform Basic UI for Work Orders and Non-Conformities (NCRs). |
+| `:desktopApp` | Desktop JVM app (`480×820` window). |
 | `:androidApp` | Android app wrapper. |
 | `iosApp/` | Xcode / SwiftUI iOS wrapper. |
 
@@ -25,7 +25,7 @@ It runs on **Desktop (JVM)**, **Android**, and **iOS** from a shared codebase, s
 
 - **Offline-First Outbox Sync**: Changes made offline are queued in a local outbox and synced automatically when online.
 - **Direct SOAP & OIDC Integration**: Talks directly to `<baseUrl>/axis/services/EWSConnector` and standard OpenID Connect (PKCE) with no middleware server required.
-- **Work Orders & Non-Conformities (`:ui-obd`)**:
+- **Work Orders & Non-Conformities (`:basic-ui`)**:
   - Retrieve and cache work orders filtered by user.
   - View and edit work order details, checklists, labor bookings, part usage (issue/return), additional costs, meter readings, watchlist, comments, and custom fields.
   - Create and manage non-conformities (NCRs), observations, comments, and corrective work orders.
@@ -54,7 +54,7 @@ From `eam-kmp-modular/` (use `.\gradlew.bat` on Windows, `./gradlew` on macOS/Li
 
 ### 3. Run Tests
 ```bash
-./gradlew :eam-core:jvmTest :ui-obd:jvmTest
+./gradlew :eam-core:jvmTest :basic-ui:jvmTest
 ```
 *(Live-server integration tests skip cleanly when no EAM server is reachable.)*
 

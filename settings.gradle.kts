@@ -33,6 +33,6 @@ plugins {
 
 include(":eam-wire")
 include(":eam-core")
-include(":ui-obd")
+include(":basic-ui")
 include(":androidApp")
 include(":desktopApp")

@@ -1,4 +1,4 @@
-package com.example.eam.ui.obd
+package com.example.eam.ui.basic
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun ObdHomeScreen(
+fun BasicHomeScreen(
     username: String,
     isOnline: Boolean,
     localWorkOrderCount: Int,
@@ -30,13 +30,13 @@ fun ObdHomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObdColors.Chassis)
+            .background(BasicColors.Chassis)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        ObdTopBar(
-            title = "EAM OBD-II SCANNER",
+        BasicTopBar(
+            title = "EAM CLIENT",
             subtitle = "OP: ${username.uppercase()} | LOCAL WOs: $localWorkOrderCount",
             isOnline = isOnline,
             onLogout = onLogout
@@ -49,30 +49,30 @@ fun ObdHomeScreen(
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
             fontSize = 13.sp,
-            color = ObdColors.TextMuted
+            color = BasicColors.TextMuted
         )
 
-        ObdActionButton(
+        BasicActionButton(
             code = "CMD 01 // NCR",
             label = "Create defects",
             description = "Record a new defect / non-conformity",
-            accentColor = ObdColors.Red,
+            accentColor = BasicColors.Red,
             onClick = onCreateDefect
         )
 
-        ObdActionButton(
+        BasicActionButton(
             code = "CMD 02 // WORK ORDER",
             label = "Create work order",
             description = "Record a new maintenance work order",
-            accentColor = ObdColors.Amber,
+            accentColor = BasicColors.Amber,
             onClick = onCreateWorkOrder
         )
 
-        ObdActionButton(
+        BasicActionButton(
             code = "CMD 03 // SYNC EVT_PERSON",
             label = "Retrieve work orders",
             description = "Find WOs for ${username.uppercase()} & save locally",
-            accentColor = ObdColors.Green,
+            accentColor = BasicColors.Green,
             onClick = onRetrieveWorkOrders
         )
     }

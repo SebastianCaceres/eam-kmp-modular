@@ -1,4 +1,4 @@
-package com.example.eam.ui.obd
+package com.example.eam.ui.basic
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -38,7 +38,7 @@ import com.example.kotlin_cern_light_offline_rewrite.storage.LookupProvider
 import kotlinx.coroutines.launch
 
 @Composable
-fun ObdCreateDefectScreen(
+fun BasicCreateDefectScreen(
     repository: WorkOrderRepository,
     username: String,
     isOnline: Boolean,
@@ -79,12 +79,12 @@ fun ObdCreateDefectScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObdColors.Chassis)
+            .background(BasicColors.Chassis)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        ObdTopBar(
+        BasicTopBar(
             title = "NON-CONFORMITIES",
             subtitle = "DEFECT / NCR (${ncrsMap.size})",
             isOnline = isOnline,
@@ -94,42 +94,42 @@ fun ObdCreateDefectScreen(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 onClick = { showList = false },
-                border = BorderStroke(1.5.dp, if (!showList) ObdColors.Amber else ObdColors.Bezel),
+                border = BorderStroke(1.5.dp, if (!showList) BasicColors.Amber else BasicColors.Bezel),
                 modifier = Modifier.weight(1f)
             ) {
-                Text("NEW DEFECT", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = if (!showList) ObdColors.Amber else ObdColors.TextMuted)
+                Text("NEW DEFECT", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = if (!showList) BasicColors.Amber else BasicColors.TextMuted)
             }
             OutlinedButton(
                 onClick = { showList = true },
-                border = BorderStroke(1.5.dp, if (showList) ObdColors.Cyan else ObdColors.Bezel),
+                border = BorderStroke(1.5.dp, if (showList) BasicColors.Cyan else BasicColors.Bezel),
                 modifier = Modifier.weight(1f)
             ) {
-                Text("SAVED NCRS (${ncrsMap.size})", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = if (showList) ObdColors.Cyan else ObdColors.TextMuted)
+                Text("SAVED NCRS (${ncrsMap.size})", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = if (showList) BasicColors.Cyan else BasicColors.TextMuted)
             }
         }
 
         if (showList) {
             val ncrs = remember(ncrsMap) { ncrsMap.values.sortedByDescending { it.code } }
             if (ncrs.isEmpty()) {
-                ObdStatusBanner(message = "No NCRs cached locally.")
+                BasicStatusBanner(message = "No NCRs cached locally.")
             } else {
                 ncrs.forEach { ncr ->
                     Surface(
                         onClick = { onSelectNcr(ncr.code) },
-                        color = ObdColors.Panel,
-                        border = BorderStroke(1.5.dp, ObdColors.Bezel),
+                        color = BasicColors.Panel,
+                        border = BorderStroke(1.5.dp, BasicColors.Bezel),
                         shape = RoundedCornerShape(6.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text(ncr.code.ifBlank { "(LOCAL)" }, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = ObdColors.Amber)
-                                Text("${ncr.status} | SEV: ${ncr.severity}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = ObdColors.Green)
+                                Text(ncr.code.ifBlank { "(LOCAL)" }, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, color = BasicColors.Amber)
+                                Text("${ncr.status} | SEV: ${ncr.severity}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = BasicColors.Green)
                             }
-                            Text(ncr.description, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.TextPrimary)
+                            Text(ncr.description, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.TextPrimary)
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("EQP: ${ncr.equipmentCode.ifBlank { "-" }} | OBS: ${ncr.observations.size}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = ObdColors.TextMuted)
-                                Text("[OPEN >]", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = ObdColors.Cyan)
+                                Text("EQP: ${ncr.equipmentCode.ifBlank { "-" }} | OBS: ${ncr.observations.size}", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = BasicColors.TextMuted)
+                                Text("[OPEN >]", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = BasicColors.Cyan)
                             }
                         }
                     }
@@ -139,8 +139,8 @@ fun ObdCreateDefectScreen(
         }
 
         Surface(
-            color = ObdColors.Panel,
-            border = BorderStroke(2.dp, ObdColors.Bezel),
+            color = BasicColors.Panel,
+            border = BorderStroke(2.dp, BasicColors.Bezel),
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -148,26 +148,26 @@ fun ObdCreateDefectScreen(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                ObdField(
+                BasicField(
                     label = "DESCRIPTION *",
                     value = description,
                     onValueChange = { description = it; statusMessage = null },
                     placeholder = "Describe the defect"
                 )
-                ObdLookupField("EQUIPMENT CODE", equipmentCode, { equipmentCode = it }, equipmentOptions, "e.g. EQ-1001", refreshLovs)
-                ObdLookupField("LOCATION CODE", locationCode, { locationCode = it }, locationOptions, "e.g. LOC-01", refreshLovs)
-                ObdLookupField("DEPARTMENT", departmentCode, { departmentCode = it }, departments, "e.g. MAINT", refreshLovs)
-                ObdLookupField("SEVERITY", severity, { severity = it }, ncrSeverities, "LOW / MED / HIGH", refreshLovs)
-                ObdLookupField("IMPORTANCE", importance, { importance = it }, ncrImportances, "LOW / MED / HIGH", refreshLovs)
-                ObdField("NOTES", note, { note = it }, "Additional observations", singleLine = false, minLines = 3)
+                BasicLookupField("EQUIPMENT CODE", equipmentCode, { equipmentCode = it }, equipmentOptions, "e.g. EQ-1001", refreshLovs)
+                BasicLookupField("LOCATION CODE", locationCode, { locationCode = it }, locationOptions, "e.g. LOC-01", refreshLovs)
+                BasicLookupField("DEPARTMENT", departmentCode, { departmentCode = it }, departments, "e.g. MAINT", refreshLovs)
+                BasicLookupField("SEVERITY", severity, { severity = it }, ncrSeverities, "LOW / MED / HIGH", refreshLovs)
+                BasicLookupField("IMPORTANCE", importance, { importance = it }, ncrImportances, "LOW / MED / HIGH", refreshLovs)
+                BasicField("NOTES", note, { note = it }, "Additional observations", singleLine = false, minLines = 3)
 
                 if (statusMessage != null) {
-                    ObdStatusBanner(message = statusMessage!!, isError = isError, isSuccess = !isError)
+                    BasicStatusBanner(message = statusMessage!!, isError = isError, isSuccess = !isError)
                 }
 
-                ObdPrimaryButton(
+                BasicPrimaryButton(
                     text = if (isSaving) "SAVING DEFECT..." else "SAVE DEFECT",
-                    accentColor = ObdColors.Red,
+                    accentColor = BasicColors.Red,
                     enabled = !isSaving && description.isNotBlank(),
                     onClick = {
                         val invalidFields = buildList {
@@ -180,7 +180,7 @@ fun ObdCreateDefectScreen(
                         if (invalidFields.isNotEmpty()) {
                             isError = true
                             statusMessage = "INVALID LOV VALUE(S): ${invalidFields.joinToString(", ")}"
-                            return@ObdPrimaryButton
+                            return@BasicPrimaryButton
                         }
                         isSaving = true
                         statusMessage = null
@@ -218,7 +218,7 @@ fun ObdCreateDefectScreen(
 }
 
 @Composable
-fun ObdNcrDetailScreen(
+fun BasicNcrDetailScreen(
     repository: WorkOrderRepository,
     ncrCode: String,
     currentUser: String,
@@ -264,36 +264,36 @@ fun ObdNcrDetailScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObdColors.Chassis)
+            .background(BasicColors.Chassis)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        ObdTopBar(title = "NCR $ncrCode", subtitle = "NON-CONFORMITY DETAIL", isOnline = isOnline, onBack = onBack)
+        BasicTopBar(title = "NCR $ncrCode", subtitle = "NON-CONFORMITY DETAIL", isOnline = isOnline, onBack = onBack)
 
         if (ncr == null) {
-            ObdStatusBanner(message = "NCR '$ncrCode' not found.", isError = true)
+            BasicStatusBanner(message = "NCR '$ncrCode' not found.", isError = true)
             return@Column
         }
         if (statusMessage != null) {
-            ObdStatusBanner(message = statusMessage!!, isError = isError, isSuccess = !isError)
+            BasicStatusBanner(message = statusMessage!!, isError = isError, isSuccess = !isError)
         }
 
-        Surface(color = ObdColors.Panel, border = BorderStroke(2.dp, ObdColors.Bezel), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
+        Surface(color = BasicColors.Panel, border = BorderStroke(2.dp, BasicColors.Bezel), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                ObdField("DESCRIPTION *", description, { description = it })
-                ObdLookupField("STATUS", status, { status = it }, ncrStatuses, "O / C", refreshLovs)
-                ObdLookupField("SEVERITY", severity, { severity = it }, ncrSeverities, "LOW / MED / HIGH", refreshLovs)
-                ObdLookupField("IMPORTANCE", importance, { importance = it }, ncrImportances, "LOW / MED / HIGH", refreshLovs)
-                ObdLookupField("DEPARTMENT", department, { department = it }, departments, "MAINT", refreshLovs)
-                ObdLookupField("EQUIPMENT", equipmentCode, { equipmentCode = it }, equipmentOptions, "EQ-1001", refreshLovs)
-                ObdLookupField("LINKED WORK ORDER", workOrderCode, { workOrderCode = it }, woOptions, "WO code", refreshLovs)
-                ObdField("ROOT CAUSE / NOTES", note, { note = it }, "Notes", singleLine = false, minLines = 2)
+                BasicField("DESCRIPTION *", description, { description = it })
+                BasicLookupField("STATUS", status, { status = it }, ncrStatuses, "O / C", refreshLovs)
+                BasicLookupField("SEVERITY", severity, { severity = it }, ncrSeverities, "LOW / MED / HIGH", refreshLovs)
+                BasicLookupField("IMPORTANCE", importance, { importance = it }, ncrImportances, "LOW / MED / HIGH", refreshLovs)
+                BasicLookupField("DEPARTMENT", department, { department = it }, departments, "MAINT", refreshLovs)
+                BasicLookupField("EQUIPMENT", equipmentCode, { equipmentCode = it }, equipmentOptions, "EQ-1001", refreshLovs)
+                BasicLookupField("LINKED WORK ORDER", workOrderCode, { workOrderCode = it }, woOptions, "WO code", refreshLovs)
+                BasicField("ROOT CAUSE / NOTES", note, { note = it }, "Notes", singleLine = false, minLines = 2)
 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (workOrderCode.isNotBlank()) {
                         OutlinedButton(onClick = { onOpenWorkOrder(workOrderCode.trim()) }, modifier = Modifier.weight(1f)) {
-                            Text("OPEN WO >", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = ObdColors.Cyan)
+                            Text("OPEN WO >", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = BasicColors.Cyan)
                         }
                     } else {
                         OutlinedButton(
@@ -305,14 +305,14 @@ fun ObdNcrDetailScreen(
                             },
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("+ CREATE CORRECTIVE WO", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = ObdColors.Amber)
+                            Text("+ CREATE CORRECTIVE WO", fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = BasicColors.Amber)
                         }
                     }
                 }
 
-                ObdPrimaryButton(
+                BasicPrimaryButton(
                     text = if (isOnline) "SAVE & SYNC NCR" else "SAVE OFFLINE",
-                    accentColor = ObdColors.Green,
+                    accentColor = BasicColors.Green,
                     onClick = {
                         repository.saveNcr(
                             ncr.copy(
@@ -334,20 +334,20 @@ fun ObdNcrDetailScreen(
             }
         }
 
-        Surface(color = ObdColors.Panel, border = BorderStroke(2.dp, ObdColors.Bezel), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
+        Surface(color = BasicColors.Panel, border = BorderStroke(2.dp, BasicColors.Bezel), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("OBSERVATIONS (${ncr.observations.size})", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = ObdColors.Amber)
+                Text("OBSERVATIONS (${ncr.observations.size})", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = BasicColors.Amber)
                 ncr.observations.forEach { obs ->
-                    Text("${obs.id} [${obs.observerCode}]: ${obs.note}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.TextPrimary)
+                    Text("${obs.id} [${obs.observerCode}]: ${obs.note}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.TextPrimary)
                 }
-                ObdField("OBSERVER", obsObserver, { obsObserver = it })
-                ObdLookupField("OBS SEVERITY", obsSeverity, { obsSeverity = it }, ncrSeverities, "MED", refreshLovs)
-                ObdLookupField("OBS IMPORTANCE", obsImportance, { obsImportance = it }, ncrImportances, "M", refreshLovs)
-                ObdField("OBS STATUS (U/F)", obsStatus, { obsStatus = it.uppercase() })
-                ObdField("OBSERVATION NOTE *", obsNote, { obsNote = it }, "Inspection note...")
-                ObdPrimaryButton(
+                BasicField("OBSERVER", obsObserver, { obsObserver = it })
+                BasicLookupField("OBS SEVERITY", obsSeverity, { obsSeverity = it }, ncrSeverities, "MED", refreshLovs)
+                BasicLookupField("OBS IMPORTANCE", obsImportance, { obsImportance = it }, ncrImportances, "M", refreshLovs)
+                BasicField("OBS STATUS (U/F)", obsStatus, { obsStatus = it.uppercase() })
+                BasicField("OBSERVATION NOTE *", obsNote, { obsNote = it }, "Inspection note...")
+                BasicPrimaryButton(
                     text = "+ ADD OBSERVATION",
-                    accentColor = ObdColors.Amber,
+                    accentColor = BasicColors.Amber,
                     enabled = obsNote.isNotBlank(),
                     onClick = {
                         repository.addNcrObservation(
@@ -375,16 +375,16 @@ fun ObdNcrDetailScreen(
         val nocfComments = remember(entityComments, ncr.code) {
             entityComments.filter { it.entityType == "NOCF" && it.entityCode == ncr.code }
         }
-        Surface(color = ObdColors.Panel, border = BorderStroke(2.dp, ObdColors.Bezel), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
+        Surface(color = BasicColors.Panel, border = BorderStroke(2.dp, BasicColors.Bezel), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("COMMENTS (${nocfComments.size})", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = ObdColors.Amber)
+                Text("COMMENTS (${nocfComments.size})", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = BasicColors.Amber)
                 nocfComments.forEach { c ->
-                    Text("[${c.user}] ${c.text}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = ObdColors.TextPrimary)
+                    Text("[${c.user}] ${c.text}", fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = BasicColors.TextPrimary)
                 }
-                ObdField("POST COMMENT", commentText, { commentText = it }, "Comment...")
-                ObdPrimaryButton(
+                BasicField("POST COMMENT", commentText, { commentText = it }, "Comment...")
+                BasicPrimaryButton(
                     text = "POST",
-                    accentColor = ObdColors.Cyan,
+                    accentColor = BasicColors.Cyan,
                     enabled = commentText.isNotBlank(),
                     onClick = {
                         repository.addEntityComment("NOCF", ncr.code, commentText.trim())

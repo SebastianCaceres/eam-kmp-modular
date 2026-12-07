@@ -16,7 +16,7 @@
     - `repository/` — `WorkOrderRepository.kt`, `OfflinePrecacheManager.kt`, `SyncManager.kt`
     - `storage/` — `OfflineStorage.kt` (entity stores, sequences, outbox, snapshot JSON), `LookupProvider.kt` (LOV `StateFlow` feeds)
   - `eam-core/src/commonTest/` & `eam-core/src/jvmTest/` — Multiplatform and JVM test suites
-- `:ui-obd` — OBD-II Scanner Compose Multiplatform UI (`ObdScannerApp.kt`, `ObdLoginScreen.kt`, `ObdRetrieveWorkOrdersScreen.kt`, `ObdCreateWorkOrderScreen.kt`, `ObdCreateDefectScreen.kt`) and live integration tests (`ui-obd/src/jvmTest/`).
+- `:basic-ui` — Basic Compose Multiplatform UI (`BasicEamApp.kt`, `BasicLoginScreen.kt`, `BasicRetrieveWorkOrdersScreen.kt`, `BasicCreateWorkOrderScreen.kt`, `BasicCreateDefectScreen.kt`) and live integration tests (`basic-ui/src/jvmTest/`).
 - `:desktopApp` — Compose Desktop JVM entry point (`main.kt`)
 - `:androidApp` — Android application wrapper (`MainActivity`, manifest, launcher icons)
 - `iosApp/` — Xcode / SwiftUI wrapper (`iOSApp.swift`, `ContentView.swift`)
@@ -44,7 +44,7 @@ Run from `eam-kmp-modular/` (`./gradlew` on macOS/Linux, `.\gradlew.bat` on Wind
 
 - **Full multiplatform check & test suite**:
   ```bash
-  ./gradlew :eam-core:jvmTest :ui-obd:jvmTest :eam-core:compileKotlinJvm :eam-core:compileKotlinJs :eam-core:compileTestKotlinJs :desktopApp:compileKotlin :androidApp:assembleDebug
+  ./gradlew :eam-core:jvmTest :basic-ui:jvmTest :eam-core:compileKotlinJvm :eam-core:compileKotlinJs :eam-core:compileTestKotlinJs :desktopApp:compileKotlin :androidApp:assembleDebug
   ```
 - **Run Desktop app locally**:
   ```bash
@@ -62,4 +62,4 @@ Run from `eam-kmp-modular/` (`./gradlew` on macOS/Linux, `.\gradlew.bat` on Wind
 - **Adding Synced LOVs or Offline Fields**:
   1. Update domain data classes (`model/`), `OfflineStorage`, and `LookupProvider`.
   2. Register grid fetches in `OfflinePrecacheManager` and queue offline mutations through `SyncManager` outbox handlers.
-  3. Re-run `:eam-core:jvmTest` and `:ui-obd:jvmTest`.
+  3. Re-run `:eam-core:jvmTest` and `:basic-ui:jvmTest`.

@@ -1,4 +1,4 @@
-package com.example.eam.ui.obd
+package com.example.eam.ui.basic
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.kotlin_cern_light_offline_rewrite.model.LookupOption
 
-object ObdColors {
+object BasicColors {
     val Chassis = Color(0xFF0E1216)
     val Panel = Color(0xFF171D23)
     val PanelRaised = Color(0xFF1E262E)
@@ -60,30 +60,30 @@ object ObdColors {
     val TextMuted = Color(0xFF9AA7B4)
 }
 
-private val ObdColorScheme = darkColorScheme(
-    primary = ObdColors.Amber,
+private val BasicColorScheme = darkColorScheme(
+    primary = BasicColors.Amber,
     onPrimary = Color.Black,
-    secondary = ObdColors.Green,
+    secondary = BasicColors.Green,
     onSecondary = Color.Black,
-    background = ObdColors.Chassis,
-    onBackground = ObdColors.TextPrimary,
-    surface = ObdColors.Panel,
-    onSurface = ObdColors.TextPrimary,
-    error = ObdColors.Red,
+    background = BasicColors.Chassis,
+    onBackground = BasicColors.TextPrimary,
+    surface = BasicColors.Panel,
+    onSurface = BasicColors.TextPrimary,
+    error = BasicColors.Red,
     onError = Color.White,
-    outline = ObdColors.Bezel
+    outline = BasicColors.Bezel
 )
 
 @Composable
-fun ObdTheme(content: @Composable () -> Unit) {
+fun BasicTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = ObdColorScheme,
+        colorScheme = BasicColorScheme,
         content = content
     )
 }
 
 @Composable
-fun ObdTopBar(
+fun BasicTopBar(
     title: String,
     subtitle: String? = null,
     isOnline: Boolean,
@@ -91,8 +91,8 @@ fun ObdTopBar(
     onLogout: (() -> Unit)? = null
 ) {
     Surface(
-        color = ObdColors.Panel,
-        border = BorderStroke(2.dp, ObdColors.Bezel),
+        color = BasicColors.Panel,
+        border = BorderStroke(2.dp, BasicColors.Bezel),
         shape = RoundedCornerShape(6.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -111,7 +111,7 @@ fun ObdTopBar(
                 if (onBack != null) {
                     OutlinedButton(
                         onClick = onBack,
-                        border = BorderStroke(1.5.dp, ObdColors.Bezel),
+                        border = BorderStroke(1.5.dp, BasicColors.Bezel),
                         shape = RoundedCornerShape(4.dp)
                     ) {
                         Text(
@@ -119,7 +119,7 @@ fun ObdTopBar(
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
-                            color = ObdColors.TextPrimary
+                            color = BasicColors.TextPrimary
                         )
                     }
                 }
@@ -129,14 +129,14 @@ fun ObdTopBar(
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
-                        color = ObdColors.Amber
+                        color = BasicColors.Amber
                     )
                     if (!subtitle.isNullOrBlank()) {
                         Text(
                             text = subtitle,
                             fontFamily = FontFamily.Monospace,
                             fontSize = 11.sp,
-                            color = ObdColors.TextMuted
+                            color = BasicColors.TextMuted
                         )
                     }
                 }
@@ -151,28 +151,28 @@ fun ObdTopBar(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))
-                        .background(ObdColors.Chassis)
-                        .border(1.dp, ObdColors.Bezel, RoundedCornerShape(4.dp))
+                        .background(BasicColors.Chassis)
+                        .border(1.dp, BasicColors.Bezel, RoundedCornerShape(4.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Box(
                         modifier = Modifier
                             .size(9.dp)
                             .clip(CircleShape)
-                            .background(if (isOnline) ObdColors.Green else ObdColors.Amber)
+                            .background(if (isOnline) BasicColors.Green else BasicColors.Amber)
                     )
                     Text(
                         text = if (isOnline) "LINK OK" else "OFFLINE",
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
-                        color = if (isOnline) ObdColors.Green else ObdColors.Amber
+                        color = if (isOnline) BasicColors.Green else BasicColors.Amber
                     )
                 }
                 if (onLogout != null) {
                     OutlinedButton(
                         onClick = onLogout,
-                        border = BorderStroke(1.5.dp, ObdColors.Red),
+                        border = BorderStroke(1.5.dp, BasicColors.Red),
                         shape = RoundedCornerShape(4.dp)
                     ) {
                         Text(
@@ -180,7 +180,7 @@ fun ObdTopBar(
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
-                            color = ObdColors.Red
+                            color = BasicColors.Red
                         )
                     }
                 }
@@ -190,17 +190,17 @@ fun ObdTopBar(
 }
 
 @Composable
-fun ObdActionButton(
+fun BasicActionButton(
     code: String,
     label: String,
     description: String? = null,
-    accentColor: Color = ObdColors.Amber,
+    accentColor: Color = BasicColors.Amber,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     Surface(
-        color = ObdColors.PanelRaised,
-        border = BorderStroke(2.dp, if (enabled) accentColor else ObdColors.Bezel),
+        color = BasicColors.PanelRaised,
+        border = BorderStroke(2.dp, if (enabled) accentColor else BasicColors.Bezel),
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -227,7 +227,7 @@ fun ObdActionButton(
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = ObdColors.TextPrimary
+                    color = BasicColors.TextPrimary
                 )
                 if (!description.isNullOrBlank()) {
                     Spacer(Modifier.height(4.dp))
@@ -235,7 +235,7 @@ fun ObdActionButton(
                         text = description,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 12.sp,
-                        color = ObdColors.TextMuted
+                        color = BasicColors.TextMuted
                     )
                 }
             }
@@ -252,9 +252,9 @@ fun ObdActionButton(
 }
 
 @Composable
-fun ObdPrimaryButton(
+fun BasicPrimaryButton(
     text: String,
-    accentColor: Color = ObdColors.Amber,
+    accentColor: Color = BasicColors.Amber,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
@@ -265,8 +265,8 @@ fun ObdPrimaryButton(
         colors = ButtonDefaults.buttonColors(
             containerColor = accentColor,
             contentColor = Color.Black,
-            disabledContainerColor = ObdColors.Bezel,
-            disabledContentColor = ObdColors.TextMuted
+            disabledContainerColor = BasicColors.Bezel,
+            disabledContentColor = BasicColors.TextMuted
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -282,7 +282,7 @@ fun ObdPrimaryButton(
 }
 
 @Composable
-fun ObdField(
+fun BasicField(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
@@ -298,7 +298,7 @@ fun ObdField(
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
-            color = ObdColors.Amber
+            color = BasicColors.Amber
         )
         Spacer(Modifier.height(4.dp))
         OutlinedTextField(
@@ -310,7 +310,7 @@ fun ObdField(
                         text = placeholder,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 13.sp,
-                        color = ObdColors.TextMuted
+                        color = BasicColors.TextMuted
                     )
                 }
             },
@@ -321,14 +321,14 @@ fun ObdField(
             textStyle = TextStyle(
                 fontFamily = FontFamily.Monospace,
                 fontSize = 14.sp,
-                color = ObdColors.TextPrimary
+                color = BasicColors.TextPrimary
             ),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = ObdColors.Amber,
-                unfocusedBorderColor = ObdColors.Bezel,
-                focusedContainerColor = ObdColors.Chassis,
-                unfocusedContainerColor = ObdColors.Chassis,
-                cursorColor = ObdColors.Amber
+                focusedBorderColor = BasicColors.Amber,
+                unfocusedBorderColor = BasicColors.Bezel,
+                focusedContainerColor = BasicColors.Chassis,
+                unfocusedContainerColor = BasicColors.Chassis,
+                cursorColor = BasicColors.Amber
             ),
             shape = RoundedCornerShape(6.dp),
             modifier = Modifier.fillMaxWidth()
@@ -337,18 +337,18 @@ fun ObdField(
 }
 
 @Composable
-fun ObdStatusBanner(
+fun BasicStatusBanner(
     message: String,
     isError: Boolean = false,
     isSuccess: Boolean = false
 ) {
     val borderColor = when {
-        isError -> ObdColors.Red
-        isSuccess -> ObdColors.Green
-        else -> ObdColors.Cyan
+        isError -> BasicColors.Red
+        isSuccess -> BasicColors.Green
+        else -> BasicColors.Cyan
     }
     Surface(
-        color = ObdColors.Panel,
+        color = BasicColors.Panel,
         border = BorderStroke(1.5.dp, borderColor),
         shape = RoundedCornerShape(6.dp),
         modifier = Modifier.fillMaxWidth()
@@ -370,7 +370,7 @@ fun isLovValueValid(value: String, options: List<LookupOption>): Boolean {
 }
 
 @Composable
-fun ObdLookupField(
+fun BasicLookupField(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
@@ -388,9 +388,9 @@ fun ObdLookupField(
     }
     val isInvalid = options.isNotEmpty() && value.isNotBlank() && matchedOption == null
     val borderColor = when {
-        isInvalid -> ObdColors.Red
-        matchedOption != null -> ObdColors.Green
-        else -> ObdColors.Bezel
+        isInvalid -> BasicColors.Red
+        matchedOption != null -> BasicColors.Green
+        else -> BasicColors.Bezel
     }
 
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -399,7 +399,7 @@ fun ObdLookupField(
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
             fontSize = 11.sp,
-            color = if (isInvalid) ObdColors.Red else ObdColors.Amber
+            color = if (isInvalid) BasicColors.Red else BasicColors.Amber
         )
         Spacer(Modifier.height(4.dp))
         Row(
@@ -421,22 +421,22 @@ fun ObdLookupField(
                             text = placeholder,
                             fontFamily = FontFamily.Monospace,
                             fontSize = 13.sp,
-                            color = ObdColors.TextMuted.copy(alpha = 0.6f)
+                            color = BasicColors.TextMuted.copy(alpha = 0.6f)
                         )
                     }
                 },
                 textStyle = TextStyle(
                     fontFamily = FontFamily.Monospace,
                     fontSize = 14.sp,
-                    color = ObdColors.TextPrimary
+                    color = BasicColors.TextPrimary
                 ),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = if (isInvalid) ObdColors.Red else ObdColors.Amber,
+                    focusedBorderColor = if (isInvalid) BasicColors.Red else BasicColors.Amber,
                     unfocusedBorderColor = borderColor,
-                    errorBorderColor = ObdColors.Red,
-                    focusedContainerColor = ObdColors.Chassis,
-                    unfocusedContainerColor = ObdColors.Chassis,
-                    cursorColor = ObdColors.Amber
+                    errorBorderColor = BasicColors.Red,
+                    focusedContainerColor = BasicColors.Chassis,
+                    unfocusedContainerColor = BasicColors.Chassis,
+                    cursorColor = BasicColors.Amber
                 ),
                 shape = RoundedCornerShape(4.dp),
                 modifier = Modifier.weight(1f)
@@ -444,7 +444,7 @@ fun ObdLookupField(
             if (options.isNotEmpty()) {
                 OutlinedButton(
                     onClick = { showDropdown = !showDropdown },
-                    border = BorderStroke(1.5.dp, ObdColors.Amber),
+                    border = BorderStroke(1.5.dp, BasicColors.Amber),
                     shape = RoundedCornerShape(4.dp)
                 ) {
                     Text(
@@ -452,13 +452,13 @@ fun ObdLookupField(
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
-                        color = ObdColors.Amber
+                        color = BasicColors.Amber
                     )
                 }
             }
             OutlinedButton(
                 onClick = { search = ""; showDropdown = false; showPicker = true },
-                border = BorderStroke(1.5.dp, ObdColors.Cyan),
+                border = BorderStroke(1.5.dp, BasicColors.Cyan),
                 shape = RoundedCornerShape(4.dp)
             ) {
                 Text(
@@ -466,7 +466,7 @@ fun ObdLookupField(
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
-                    color = ObdColors.Cyan
+                    color = BasicColors.Cyan
                 )
             }
         }
@@ -478,7 +478,7 @@ fun ObdLookupField(
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Bold,
                 fontSize = 10.sp,
-                color = ObdColors.Red
+                color = BasicColors.Red
             )
         } else if (matchedOption != null && matchedOption.description.isNotBlank()) {
             Spacer(Modifier.height(2.dp))
@@ -486,7 +486,7 @@ fun ObdLookupField(
                 text = "OK: ${matchedOption.description}",
                 fontFamily = FontFamily.Monospace,
                 fontSize = 10.sp,
-                color = ObdColors.Green
+                color = BasicColors.Green
             )
         }
 
@@ -503,8 +503,8 @@ fun ObdLookupField(
             if (inlineMatches.isNotEmpty()) {
                 Spacer(Modifier.height(4.dp))
                 Surface(
-                    color = ObdColors.PanelRaised,
-                    border = BorderStroke(1.dp, ObdColors.Bezel),
+                    color = BasicColors.PanelRaised,
+                    border = BorderStroke(1.dp, BasicColors.Bezel),
                     shape = RoundedCornerShape(4.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -525,13 +525,13 @@ fun ObdLookupField(
                                     fontFamily = FontFamily.Monospace,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.sp,
-                                    color = ObdColors.Amber
+                                    color = BasicColors.Amber
                                 )
                                 Text(
                                     text = opt.description.take(32),
                                     fontFamily = FontFamily.Monospace,
                                     fontSize = 11.sp,
-                                    color = ObdColors.TextPrimary
+                                    color = BasicColors.TextPrimary
                                 )
                             }
                         }
@@ -553,8 +553,8 @@ fun ObdLookupField(
         }
         Dialog(onDismissRequest = { showPicker = false }) {
             Surface(
-                color = ObdColors.Panel,
-                border = BorderStroke(2.dp, ObdColors.Bezel),
+                color = BasicColors.Panel,
+                border = BorderStroke(2.dp, BasicColors.Bezel),
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -572,18 +572,18 @@ fun ObdLookupField(
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
-                            color = ObdColors.Amber
+                            color = BasicColors.Amber
                         )
                         OutlinedButton(
                             onClick = { showPicker = false },
-                            border = BorderStroke(1.dp, ObdColors.Bezel),
+                            border = BorderStroke(1.dp, BasicColors.Bezel),
                             shape = RoundedCornerShape(4.dp)
                         ) {
                             Text(
                                 text = "CLOSE",
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 11.sp,
-                                color = ObdColors.TextPrimary
+                                color = BasicColors.TextPrimary
                             )
                         }
                     }
@@ -597,19 +597,19 @@ fun ObdLookupField(
                                 text = "Filter...",
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 12.sp,
-                                color = ObdColors.TextMuted
+                                color = BasicColors.TextMuted
                             )
                         },
                         textStyle = TextStyle(
                             fontFamily = FontFamily.Monospace,
                             fontSize = 13.sp,
-                            color = ObdColors.TextPrimary
+                            color = BasicColors.TextPrimary
                         ),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = ObdColors.Amber,
-                            unfocusedBorderColor = ObdColors.Bezel,
-                            focusedContainerColor = ObdColors.Chassis,
-                            unfocusedContainerColor = ObdColors.Chassis
+                            focusedBorderColor = BasicColors.Amber,
+                            unfocusedBorderColor = BasicColors.Bezel,
+                            focusedContainerColor = BasicColors.Chassis,
+                            unfocusedContainerColor = BasicColors.Chassis
                         ),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -619,12 +619,12 @@ fun ObdLookupField(
                             text = if (options.isEmpty()) "No synced LOV options loaded." else "No matching options.",
                             fontFamily = FontFamily.Monospace,
                             fontSize = 12.sp,
-                            color = ObdColors.TextMuted
+                            color = BasicColors.TextMuted
                         )
                         if (options.isEmpty() && onRefresh != null) {
-                            ObdPrimaryButton(
+                            BasicPrimaryButton(
                                 text = "REFRESH LOVS",
-                                accentColor = ObdColors.Cyan,
+                                accentColor = BasicColors.Cyan,
                                 onClick = onRefresh
                             )
                         }
@@ -637,8 +637,8 @@ fun ObdLookupField(
                         ) {
                             items(filtered, key = { "${it.code}|${it.description}" }) { opt ->
                                 Surface(
-                                    color = ObdColors.Chassis,
-                                    border = BorderStroke(1.dp, ObdColors.Bezel),
+                                    color = BasicColors.Chassis,
+                                    border = BorderStroke(1.dp, BasicColors.Bezel),
                                     shape = RoundedCornerShape(4.dp),
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -653,14 +653,14 @@ fun ObdLookupField(
                                             fontFamily = FontFamily.Monospace,
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 13.sp,
-                                            color = ObdColors.Amber
+                                            color = BasicColors.Amber
                                         )
                                         if (opt.description.isNotBlank()) {
                                             Text(
                                                 text = opt.description,
                                                 fontFamily = FontFamily.Monospace,
                                                 fontSize = 12.sp,
-                                                color = ObdColors.TextPrimary
+                                                color = BasicColors.TextPrimary
                                             )
                                         }
                                         val extraText = opt.extra
@@ -669,7 +669,7 @@ fun ObdLookupField(
                                                 text = extraText,
                                                 fontFamily = FontFamily.Monospace,
                                                 fontSize = 11.sp,
-                                                color = ObdColors.TextMuted
+                                                color = BasicColors.TextMuted
                                             )
                                         }
                                     }

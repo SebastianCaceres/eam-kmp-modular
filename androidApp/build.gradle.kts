@@ -11,7 +11,7 @@ kotlin {
     }
 }
 dependencies {
-    implementation(project(":ui-obd"))
+    implementation(project(":basic-ui"))
 
     implementation(libs.androidx.activity.compose)
 

@@ -8,7 +8,7 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":ui-obd"))
+    implementation(project(":basic-ui"))
 
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutinesSwing)

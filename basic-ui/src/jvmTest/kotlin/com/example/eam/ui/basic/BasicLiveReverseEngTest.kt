@@ -1,4 +1,4 @@
-package com.example.eam.ui.obd
+package com.example.eam.ui.basic
 
 import com.example.kotlin_cern_light_offline_rewrite.model.InforContext
 import com.example.kotlin_cern_light_offline_rewrite.model.InforCredentials
@@ -11,10 +11,10 @@ import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-class ObdLiveReverseEngTest {
+class BasicLiveReverseEngTest {
 
-    private val baseUrl = System.getenv("OBD_TEST_URL")
-        ?: System.getProperty("obd.test.url", "http://localhost:8085")
+    private val baseUrl = System.getenv("BASIC_UI_TEST_URL")
+        ?: System.getProperty("basic.test.url", "http://localhost:8085")
     private val user = "ADMIN"
     private val pass = "admin"
     private val org = "CERN"
@@ -31,15 +31,15 @@ class ObdLiveReverseEngTest {
     }
 
     @Test
-    fun allObdFlowsWorkAgainstReverseEng() = runBlocking {
+    fun allBasicUiFlowsWorkAgainstReverseEng() = runBlocking {
         val repository = WorkOrderRepository()
         repository.apiClient.baseUrl = baseUrl
         if (!repository.apiClient.checkConnectivity()) {
-            println("Skipping ObdLiveReverseEngTest: EAM server not reachable at $baseUrl")
+            println("Skipping BasicLiveReverseEngTest: EAM server not reachable at $baseUrl")
             return@runBlocking
         }
 
-        // 1. Login (ObdLoginScreen)
+        // 1. Login (BasicLoginScreen)
         val loginRes = repository.apiClient.login(
             username = user,
             passwordInput = pass,
@@ -47,7 +47,7 @@ class ObdLiveReverseEngTest {
             tenantInput = tenant,
             reuseCredentials = false
         )
-        println("OBD_LOGIN: isSuccess=${loginRes.isSuccess}, data=${loginRes.data}, rawError=${loginRes.rawError}, errors=${loginRes.errors}")
+        println("BASIC_UI_LOGIN: isSuccess=${loginRes.isSuccess}, data=${loginRes.data}, rawError=${loginRes.rawError}, errors=${loginRes.errors}")
         assertTrue(loginRes.isSuccess, "Login failed: rawError=${loginRes.rawError}, errors=${loginRes.errors}")
 
         repository.applyCredentials(
@@ -66,7 +66,7 @@ class ObdLiveReverseEngTest {
             tenant = tenant
         )
 
-        // 2. Retrieve Work Orders (ObdRetrieveWorkOrdersScreen)
+        // 2. Retrieve Work Orders (BasicRetrieveWorkOrdersScreen)
         val filteredWos = repository.apiClient.workOrders.fetchWorkOrders(
             context = ctx,
             cursorPosition = 1,
@@ -79,14 +79,14 @@ class ObdLiveReverseEngTest {
             cursorPosition = 1,
             rowCount = 20
         )
-        println("OBD_RETRIEVE: filtered=${filteredWos.size}, unfiltered=${unfilteredWos.size}, sample=${unfilteredWos.take(3).map { it.code }}")
+        println("BASIC_UI_RETRIEVE: filtered=${filteredWos.size}, unfiltered=${unfilteredWos.size}, sample=${unfilteredWos.take(3).map { it.code }}")
         assertTrue(unfilteredWos.isNotEmpty(), "Expected seeded work orders from reverseEng")
 
-        // 3. Create Work Order (ObdCreateWorkOrderScreen)
-        println("OBD_PING: ${repository.apiClient.checkConnectivity()}")
+        // 3. Create Work Order (BasicCreateWorkOrderScreen)
+        println("BASIC_UI_PING: ${repository.apiClient.checkConnectivity()}")
         val wo = WorkOrder(
             code = "",
-            description = "OBD Live Test WO",
+            description = "Basic UI Live Test WO",
             type = "PM",
             status = "R",
             organization = org,
@@ -96,14 +96,14 @@ class ObdLiveReverseEngTest {
         repository.syncNow()
         awaitOutboxDrain(repository)
         val woLogs = repository.storage.syncLogs.value
-        println("OBD_CREATE_WO: pending=${repository.storage.getPendingMutations().size}, outbox=${repository.storage.outbox.value.map { it.status }}, logs=${woLogs.takeLast(3)}")
+        println("BASIC_UI_CREATE_WO: pending=${repository.storage.getPendingMutations().size}, outbox=${repository.storage.outbox.value.map { it.status }}, logs=${woLogs.takeLast(3)}")
         assertTrue(repository.storage.getPendingMutations().isEmpty(), "WorkOrder outbox did not drain; logs=$woLogs")
         assertTrue(repository.storage.outbox.value.any { it.status == SyncStatus.SYNCED }, "Expected SYNCED work order mutation; outbox=${repository.storage.outbox.value}")
 
-        // 4. Create Defect / NCR (ObdCreateDefectScreen)
+        // 4. Create Defect / NCR (BasicCreateDefectScreen)
         val ncr = NonConformity(
             code = "",
-            description = "OBD Live Test Defect",
+            description = "Basic UI Live Test Defect",
             equipmentCode = "",
             departmentCode = "MEC-DEP",
             severity = "LOW",
@@ -115,7 +115,7 @@ class ObdLiveReverseEngTest {
         repository.syncNow()
         awaitOutboxDrain(repository)
         val ncrLogs = repository.storage.syncLogs.value
-        println("OBD_CREATE_NCR: pending=${repository.storage.getPendingMutations().size}, outbox=${repository.storage.outbox.value.map { it.status }}, logs=${ncrLogs.takeLast(3)}")
+        println("BASIC_UI_CREATE_NCR: pending=${repository.storage.getPendingMutations().size}, outbox=${repository.storage.outbox.value.map { it.status }}, logs=${ncrLogs.takeLast(3)}")
         assertTrue(repository.storage.getPendingMutations().isEmpty(), "NCR outbox did not drain; logs=$ncrLogs")
         assertTrue(repository.storage.outbox.value.count { it.status == SyncStatus.SYNCED } >= 2, "Expected SYNCED NCR mutation; outbox=${repository.storage.outbox.value}")
     }

@@ -1,4 +1,4 @@
-package com.example.eam.ui.obd
+package com.example.eam.ui.basic
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -34,7 +34,7 @@ import com.example.kotlin_cern_light_offline_rewrite.repository.WorkOrderReposit
 import kotlinx.coroutines.launch
 
 @Composable
-fun ObdRetrieveWorkOrdersScreen(
+fun BasicRetrieveWorkOrdersScreen(
     repository: WorkOrderRepository,
     username: String,
     password: String,
@@ -56,20 +56,20 @@ fun ObdRetrieveWorkOrdersScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ObdColors.Chassis)
+            .background(BasicColors.Chassis)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        ObdTopBar(
+        BasicTopBar(
             title = "RETRIEVE WORK ORDERS",
             subtitle = "FILTER: EVT_PERSON = ${username.uppercase()}",
             isOnline = isOnline,
             onBack = onBack
         )
 
-        ObdPrimaryButton(
+        BasicPrimaryButton(
             text = if (isFetching) "DOWNLOADING..." else "FETCH & SAVE LOCALLY",
-            accentColor = ObdColors.Green,
+            accentColor = BasicColors.Green,
             enabled = !isFetching,
             onClick = {
                 isFetching = true
@@ -104,7 +104,7 @@ fun ObdRetrieveWorkOrdersScreen(
         )
 
         if (statusMessage != null) {
-            ObdStatusBanner(
+            BasicStatusBanner(
                 message = statusMessage!!,
                 isError = isError,
                 isSuccess = !isError
@@ -116,7 +116,7 @@ fun ObdRetrieveWorkOrdersScreen(
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
             fontSize = 12.sp,
-            color = ObdColors.TextMuted
+            color = BasicColors.TextMuted
         )
 
         LazyColumn(
@@ -126,8 +126,8 @@ fun ObdRetrieveWorkOrdersScreen(
             items(workOrders, key = { it.code }) { wo ->
                 Surface(
                     onClick = { onSelectWorkOrder(wo.code) },
-                    color = ObdColors.Panel,
-                    border = BorderStroke(1.5.dp, ObdColors.Bezel),
+                    color = BasicColors.Panel,
+                    border = BorderStroke(1.5.dp, BasicColors.Bezel),
                     shape = RoundedCornerShape(6.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -141,14 +141,14 @@ fun ObdRetrieveWorkOrdersScreen(
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
-                                color = ObdColors.Amber
+                                color = BasicColors.Amber
                             )
                             Text(
                                 text = "STS: ${wo.status ?: "-"}",
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
-                                color = ObdColors.Green
+                                color = BasicColors.Green
                             )
                         }
                         Spacer(Modifier.height(4.dp))
@@ -156,7 +156,7 @@ fun ObdRetrieveWorkOrdersScreen(
                             text = wo.description.ifBlank { "(No description)" },
                             fontFamily = FontFamily.Monospace,
                             fontSize = 13.sp,
-                            color = ObdColors.TextPrimary
+                            color = BasicColors.TextPrimary
                         )
                         Spacer(Modifier.height(4.dp))
                         Row(
@@ -167,14 +167,14 @@ fun ObdRetrieveWorkOrdersScreen(
                                 text = "EQP: ${wo.equipmentCode ?: "-"} | PERSON: ${wo.assignedTo ?: "-"}",
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 11.sp,
-                                color = ObdColors.TextMuted
+                                color = BasicColors.TextMuted
                             )
                             Text(
                                 text = "[OPEN >]",
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp,
-                                color = ObdColors.Cyan
+                                color = BasicColors.Cyan
                             )
                         }
                     }

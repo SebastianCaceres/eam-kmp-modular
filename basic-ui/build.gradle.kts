@@ -26,7 +26,7 @@ kotlin {
     }
 
     android {
-        namespace = "com.example.eam.ui.obd"
+        namespace = "com.example.eam.ui.basic"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         compilerOptions {
@@ -48,7 +48,7 @@ kotlin {
     js {
         browser {
             commonWebpackConfig {
-                outputFileName = "eamobd.js"
+                outputFileName = "eambasic.js"
             }
         }
         binaries.executable()
