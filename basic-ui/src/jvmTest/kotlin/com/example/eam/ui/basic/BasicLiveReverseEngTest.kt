@@ -34,10 +34,6 @@ class BasicLiveReverseEngTest {
     fun allBasicUiFlowsWorkAgainstReverseEng() = runBlocking {
         val repository = WorkOrderRepository()
         repository.apiClient.baseUrl = baseUrl
-        if (!repository.apiClient.checkConnectivity()) {
-            println("Skipping BasicLiveReverseEngTest: EAM server not reachable at $baseUrl")
-            return@runBlocking
-        }
 
         // 1. Login (BasicLoginScreen)
         val loginRes = repository.apiClient.login(
@@ -47,6 +43,12 @@ class BasicLiveReverseEngTest {
             tenantInput = tenant,
             reuseCredentials = false
         )
+        if (!loginRes.isSuccess && (loginRes.rawError?.contains("refused", ignoreCase = true) == true ||
+                loginRes.rawError?.contains("unreachable", ignoreCase = true) == true ||
+                loginRes.rawError?.contains("ConnectException", ignoreCase = true) == true)) {
+            println("Skipping BasicLiveReverseEngTest: EAM server not reachable at $baseUrl (${loginRes.rawError})")
+            return@runBlocking
+        }
         println("BASIC_UI_LOGIN: isSuccess=${loginRes.isSuccess}, data=${loginRes.data}, rawError=${loginRes.rawError}, errors=${loginRes.errors}")
         assertTrue(loginRes.isSuccess, "Login failed: rawError=${loginRes.rawError}, errors=${loginRes.errors}")
 
