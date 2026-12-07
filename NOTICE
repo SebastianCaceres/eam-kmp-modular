@@ -12,7 +12,7 @@ Public License v3.0, https://github.com/cern-eam):
 
 EAM Kotlin Multiplatform builds on EAM Light's CMMS screen workflows, lookup grids (MP0118), and
 HxGN / Infor EAM SOAP web-service patterns (/axis/services/EWSConnector) with original
-Kotlin Multiplatform code and original artwork.
+Kotlin Multiplatform code.
 
 Non-Affiliation Notice
 ----------------------

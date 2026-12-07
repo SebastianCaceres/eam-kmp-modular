@@ -100,7 +100,7 @@ In offline mode, all reads and mutations persist locally and queue in the **Sync
 - [`eam-light-backend`](https://github.com/cern-eam/eam-light-backend)
 - [`eam-wshub-core`](https://github.com/cern-eam/eam-wshub-core)
 
-EAM Kotlin Multiplatform rewrites the EAM Light CMMS experience in Kotlin Multiplatform + Compose Multiplatform for offline-first Web, Desktop, Android, and iOS with direct SOAP/OIDC integration and original artwork. It is an independent project and is **not** affiliated with, endorsed by, or sponsored by CERN, Hexagon AB, or Infor.
+EAM Kotlin Multiplatform rewrites the EAM Light CMMS experience in Kotlin Multiplatform + Compose Multiplatform for offline-first Web, Desktop, Android, and iOS with direct SOAP/OIDC integration. It is an independent project and is **not** affiliated with, endorsed by, or sponsored by CERN, Hexagon AB, or Infor.
 
 ## License
 
