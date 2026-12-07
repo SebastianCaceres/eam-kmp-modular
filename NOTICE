@@ -1,0 +1,22 @@
+EAM Kotlin Multiplatform — Offline-First Multiplatform CMMS Client
+Licensed under the GNU General Public License v3.0 or later (see LICENSE).
+
+Acknowledgments & Attribution
+-----------------------------
+EAM Kotlin Multiplatform is an offline-first Kotlin Multiplatform & Compose Multiplatform CMMS rewrite
+based on CERN's open-source EAM Light ecosystem (© CERN, licensed under the GNU General
+Public License v3.0, https://github.com/cern-eam):
+  - eam-light-frontend
+  - eam-light-backend
+  - eam-wshub-core
+
+EAM Kotlin Multiplatform builds on EAM Light's CMMS screen workflows, lookup grids (MP0118), and
+HxGN / Infor EAM SOAP web-service patterns (/axis/services/EWSConnector) with original
+Kotlin Multiplatform code and original artwork.
+
+Non-Affiliation Notice
+----------------------
+EAM Kotlin Multiplatform is an independent project and is NOT affiliated with, endorsed by, or
+sponsored by CERN, Hexagon AB, or Infor. HxGN EAM and Infor EAM are trademarks
+of their respective owners and are referenced solely to describe web-services
+compatibility.

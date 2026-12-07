@@ -1,0 +1,17 @@
+# Build outputs & symlinks (causes archive/tar mode errors and huge contexts)
+**/build/
+**/.gradle/
+out/
+target/
+
+# Node / JS / Kotlin Multiplatform caches
+**/node_modules/
+**/.kotlin/
+
+# IDE, VCS, and local env files
+.git/
+.idea/
+*.iml
+.env
+.env.*
+!.env.example

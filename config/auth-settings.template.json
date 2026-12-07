@@ -1,0 +1,25 @@
+{
+  "defaultAuthMode": "OIDC",
+  "oidc": {
+    "tenantId": "eam-tenant-001",
+    "authorityBaseUrl": "http://localhost:8095",
+    "clientId": "eam-kmp-modular",
+    "redirectUri": "http://localhost:8081/",
+    "postLogoutRedirectUri": "http://localhost:8081/",
+    "scopes": [
+      "openid",
+      "profile",
+      "email",
+      "offline_access"
+    ],
+    "identityClaim": "preferred_username"
+  },
+  "connector": {
+    "ewsBaseUrl": "http://localhost:8086",
+    "organization": "*",
+    "tenant": "PLANT_01",
+    "connectorAuthType": "CONNECTOR_SERVICE_ACCOUNT",
+    "connectorUsername": "ADMIN",
+    "employeeIdClaim": "employeeid"
+  }
+}
