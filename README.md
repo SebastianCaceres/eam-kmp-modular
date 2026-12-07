@@ -66,6 +66,12 @@ On the login screen, click **`[+] SERVER / ORG CONFIG`** to set your **Server UR
 
 ---
 
+## Disclaimer
+
+> **Untested / Use at Your Own Risk**: This project is experimental and has **not** been tested against a production HxGN / Infor EAM environment. It is provided "as is", without warranty of any kind—use it at your own risk.
+
+---
+
 ## Acknowledgments & License
 
 Based on CERN's open-source **EAM Light** ecosystem ([github.com/cern-eam](https://github.com/cern-eam), `© CERN`, GNU GPL-3.0):
