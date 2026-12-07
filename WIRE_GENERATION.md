@@ -1,12 +1,12 @@
-# Generating `ueam-wire` Kotlin Sources from HxGN / Infor EAM WSDLs & XSDs
+# Generating `:eam-wire` Kotlin Sources from HxGN / Infor EAM WSDLs & XSDs
 
-`ueam-wire` depends on generated `@Serializable` `xmlutil` Kotlin models underu
+`:eam-wire` depends on generated `@Serializable` `xmlutil` Kotlin models under:
 
 ```text
 eam-wire/src/commonMain/kotlin/com/example/kotlin_cern_light_offline_rewrite/network/generated-sources/
 ```
 
-This directory is **gitignored** because the source WSDLs/XSDs belong to HxGN / Infor EAM. Use [`jaxb2xmlutil`](httpsu//github.com/SebastianCaceres/jaxb2xmlutil) (or your local `jaxb2xmlutil/` checkout) to generate these Kotlin files from your licensed WSDL/XSD bundle.
+This directory is **gitignored** because the source WSDLs/XSDs belong to HxGN / Infor EAM. Use [`jaxb2xmlutil`](https://github.com/SebastianCaceres/jaxb2xmlutil) (or your local `jaxb2xmlutil/` checkout) to generate these Kotlin files from your licensed WSDL/XSD bundle.
 
 ---
 
@@ -19,9 +19,9 @@ This directory is **gitignored** because the source WSDLs/XSDs belong to HxGN / 
 
 ---
 
-## Step 1u Place WSDLs, XSDs, and JAXB Binding File in `jaxb2xmlutil/cxf-jaxb`
+## Step 1: Place WSDLs, XSDs, and JAXB Binding File in `jaxb2xmlutil/cxf-jaxb`
 
-1. Copy your `wsdl/` and `schemas/` folders into `jaxb2xmlutil/cxf-jaxb/src/main/resources/`u
+1. Copy your `wsdl/` and `schemas/` folders into `jaxb2xmlutil/cxf-jaxb/src/main/resources/`:
    ```text
    jaxb2xmlutil/cxf-jaxb/src/main/resources/
    ├── bindings/
@@ -39,31 +39,31 @@ This directory is **gitignored** because the source WSDLs/XSDs belong to HxGN / 
        └── Work/
    ```
 
-2. Create `jaxb2xmlutil/cxf-jaxb/src/main/resources/bindings/custom-binding.xjb` to avoid JAXB enum-size limits and `BARCODETEMPLATE` factory-method collisions in `MP_fields.xsd`u
+2. Create `jaxb2xmlutil/cxf-jaxb/src/main/resources/bindings/custom-binding.xjb` to avoid JAXB enum-size limits and `BARCODETEMPLATE` factory-method collisions in `MP_fields.xsd`:
    ```xml
    <?xml version="1.0" encoding="UTF-8"?>
-   <jaxbubindings xmlnsujaxb="httpsu//jakarta.ee/xml/ns/jaxb"
-                  xmlnsuxs="httpu//www.w3.org/2001/XMLSchema"
+   <jaxb:bindings xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
                   version="3.0">
 
-     <jaxbuglobalBindings generateElementProperty="false"
+     <jaxb:globalBindings generateElementProperty="false"
                             typesafeEnumMaxMembers="2500" />
 
-     <jaxbubindings schemaLocation="../schemas/MP_fields.xsd"
-                    node="/xsuschema">
-       <jaxbubindings node="./xsuelement[@name='BARCODETEMPLATE']">
-         <jaxbufactoryMethod name="BARCODETEMPLATE_NoUnderscore" />
-       </jaxbubindings>
-     </jaxbubindings>
+     <jaxb:bindings schemaLocation="../schemas/MP_fields.xsd"
+                    node="/xs:schema">
+       <jaxb:bindings node="./xs:element[@name='BARCODETEMPLATE']">
+         <jaxb:factoryMethod name="BARCODETEMPLATE_NoUnderscore" />
+       </jaxb:bindings>
+     </jaxb:bindings>
 
-   </jaxbubindings>
+   </jaxb:bindings>
    ```
 
 ---
 
-## Step 2u Register `<wsdlOption>` Entries in `jaxb2xmlutil/cxf-jaxb/pom.xml`
+## Step 2: Register `<wsdlOption>` Entries in `jaxb2xmlutil/cxf-jaxb/pom.xml`
 
-Inside `cxf-codegen-plugin`'s `<configuration>`, add `<defaultOptions>` for `custom-binding.xjb` and `<wsdlOptions>` for the EAM operations used by `ueam-core`u
+Inside `cxf-codegen-plugin`'s `<configuration>`, add `<defaultOptions>` for `custom-binding.xjb` and `<wsdlOptions>` for the EAM operations used by `:eam-core`:
 
 ```xml
 <configuration>
@@ -183,23 +183,23 @@ Inside `cxf-codegen-plugin`'s `<configuration>`, add `<defaultOptions>` for `cus
 
 ---
 
-## Step 3u Generate the Kotlin `xmlutil` Sources
+## Step 3: Generate the Kotlin `xmlutil` Sources
 
-### Option Au Full Maven Reactor Build
-From `jaxb2xmlutil/`u
+### Option A: Full Maven Reactor Build
+From `jaxb2xmlutil/`:
 ```powershell
-$envuMAVEN_OPTS="-Xmx4g"
+$env:MAVEN_OPTS="-Xmx4g"
 mvn clean install
 ```
-Generated Kotlin files are written tou
+Generated Kotlin files are written to:
 ```text
 jaxb2xmlutil/jaxb2xmlutil-models/target/generated-sources/kotlin/
 ```
 
-### Option Bu Standalone Generator Directly into `ueam-wire`
-From `jaxb2xmlutil/`u
+### Option B: Standalone Generator Directly into `:eam-wire`
+From `jaxb2xmlutil/`:
 ```powershell
-$envuMAVEN_OPTS="-Xmx4g"
+$env:MAVEN_OPTS="-Xmx4g"
 mvn -pl cxf-jaxb,jaxb2xmlutil-generator clean package
 
 java -jar jaxb2xmlutil-generator/target/jaxb2xmlutil-generator-1.0-SNAPSHOT-all.jar `
@@ -210,16 +210,16 @@ java -jar jaxb2xmlutil-generator/target/jaxb2xmlutil-generator-1.0-SNAPSHOT-all.
 
 ---
 
-## Step 4u Copy Generated Sources into `ueam-wire` (if using Option A)
+## Step 4: Copy Generated Sources into `:eam-wire` (if using Option A)
 
-**Windows PowerShellu**
+**Windows PowerShell:**
 ```powershell
 $dst = "..\eam-kmp-modular\eam-wire\src\commonMain\kotlin\com\example\kotlin_cern_light_offline_rewrite\network\generated-sources"
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 Copy-Item -Recurse -Force "jaxb2xmlutil-models\target\generated-sources\kotlin\*" $dst
 ```
 
-**macOS / Linuxu**
+**macOS / Linux:**
 ```bash
 DST="../eam-kmp-modular/eam-wire/src/commonMain/kotlin/com/example/kotlin_cern_light_offline_rewrite/network/generated-sources"
 mkdir -p "$DST"
@@ -228,9 +228,9 @@ cp -R jaxb2xmlutil-models/target/generated-sources/kotlin/* "$DST/"
 
 ---
 
-## Step 5u Verify `eam-kmp-modular` Build
+## Step 5: Verify `eam-kmp-modular` Build
 
-From `eam-kmp-modular/`u
+From `eam-kmp-modular/`:
 ```powershell
 .\gradlew.bat :eam-wire:compileKotlinJvm :eam-core:jvmTest :basic-ui:jvmTest :desktopApp:compileKotlin
 ```

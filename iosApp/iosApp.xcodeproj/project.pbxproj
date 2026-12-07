@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		5EBF18FA2A6BD5706FA3BBBC /* EAM Dark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "EAM Dark.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5EBF18FA2A6BD5706FA3BBBC /* EAM KMP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "EAM KMP.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -59,7 +59,7 @@
 		DC606EE6140B613CD9882E45 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5EBF18FA2A6BD5706FA3BBBC /* EAM Dark.app */,
+				5EBF18FA2A6BD5706FA3BBBC /* EAM KMP.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -87,7 +87,7 @@
 			packageProductDependencies = (
 			);
 			productName = iosApp;
-			productReference = 5EBF18FA2A6BD5706FA3BBBC /* EAM Dark.app */;
+			productReference = 5EBF18FA2A6BD5706FA3BBBC /* EAM KMP.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
