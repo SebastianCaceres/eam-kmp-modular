@@ -29,11 +29,11 @@ java {
 
 compose.desktop {
     application {
-        mainClass = "com.example.kotlin_cern_light_offline_rewrite.MainKt"
+        mainClass = "com.sebcaceres.kmp_eam.MainKt"
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.example.kotlin_cern_light_offline_rewrite"
+            packageName = "kmp-eam"
             packageVersion = "1.0.0"
         }
     }

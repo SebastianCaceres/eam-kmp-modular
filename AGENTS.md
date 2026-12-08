@@ -6,9 +6,9 @@
 
 ### Gradle Modules
 - `:eam-wire` — Generated `@Serializable` `xmlutil` wire models (`jvm`, `js`, `android`, `ios`) for Infor EAM / Datastream SOAP messages.
-  - `eam-wire/src/commonMain/kotlin/com/example/kotlin_cern_light_offline_rewrite/network/generated-sources/` (gitignored; generated separately via `jaxb2xmlutil`).
+  - `eam-wire/src/commonMain/kotlin/com/sebcaceres/kmp_eam/network/generated-sources/` (gitignored; generated separately via `jaxb2xmlutil`).
 - `:eam-core` — Shared domain models, SOAP & OIDC clients, offline storage, sync engine, and repositories:
-  - `eam-core/src/commonMain/kotlin/com/example/kotlin_cern_light_offline_rewrite/`
+  - `eam-core/src/commonMain/kotlin/com/sebcaceres/kmp_eam/`
     - `auth/` — `AuthConfig.kt`, `AuthModels.kt`, `OfflineAuthService.kt`, `OidcProviderClient.kt`, `PasswordHasher.kt`, `SecureCredentialStore.kt`
     - `model/` — `AppScreen.kt`, `WorkOrder.kt`, `Equipment.kt`, `Part.kt`, `HierarchyEntities.kt`, `EamDocument.kt`, `ElementHierarchy.kt`, `OutboxItem.kt`
     - `network/` — `EamApiClient.kt`, `network/core/` (`EamOidcAuthClient.kt`, `EamSessionManager.kt`, `EamSoapTransport.kt`), `network/services/` (`WorkOrderClient.kt`, `EquipmentClient.kt`, `ActivityLaborClient.kt`, `ChecklistClient.kt`, `DocumentClient.kt`, `GridEngineClient.kt`, `MaterialClient.kt`, `NonconformityClient.kt`), `network/adapters/`, `network/xml/`

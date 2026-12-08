@@ -20,11 +20,11 @@ dependencies {
 }
 
 android {
-    namespace = "com.example.kotlin_cern_light_offline_rewrite"
+    namespace = "com.sebcaceres.kmp_eam"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.example.kotlin_cern_light_offline_rewrite"
+        applicationId = "com.sebcaceres.kmp_eam"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1

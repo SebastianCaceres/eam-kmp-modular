@@ -7,7 +7,7 @@ plugins {
     `maven-publish`
 }
 
-group = "com.example.eam"
+group = "com.sebcaceres.eam"
 version = "0.1.0-SNAPSHOT"
 
 kotlin {
@@ -28,7 +28,7 @@ kotlin {
     }
 
     android {
-        namespace = "com.example.eam.core"
+        namespace = "com.sebcaceres.eam.core"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         compilerOptions {

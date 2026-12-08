@@ -26,7 +26,7 @@ kotlin {
     }
 
     android {
-        namespace = "com.example.eam.ui.basic"
+        namespace = "com.sebcaceres.eam.ui.basic"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         compilerOptions {

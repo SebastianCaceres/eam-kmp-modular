@@ -24,4 +24,4 @@ node_modules/
 kotlin-js-store/
 *.log
 *.tar.gz
-/eam-wire/src/commonMain/kotlin/com/example/kotlin_cern_light_offline_rewrite/network/generated-sources/
+/eam-wire/src/commonMain/kotlin/com/sebcaceres/kmp_eam/network/generated-sources/

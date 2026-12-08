@@ -3,7 +3,7 @@
 `:eam-wire` depends on generated `@Serializable` `xmlutil` Kotlin models under:
 
 ```text
-eam-wire/src/commonMain/kotlin/com/example/kotlin_cern_light_offline_rewrite/network/generated-sources/
+eam-wire/src/commonMain/kotlin/com/sebcaceres/kmp_eam/network/generated-sources/
 ```
 
 This directory is **gitignored** because the source WSDLs/XSDs belong to HxGN / Infor EAM. Use [`jaxb2xmlutil`](https://github.com/SebastianCaceres/jaxb2xmlutil) (or your local `jaxb2xmlutil/` checkout) to generate these Kotlin files from your licensed WSDL/XSD bundle.
@@ -204,7 +204,7 @@ mvn -pl cxf-jaxb,jaxb2xmlutil-generator clean package
 
 java -jar jaxb2xmlutil-generator/target/jaxb2xmlutil-generator-1.0-SNAPSHOT-all.jar `
   --input cxf-jaxb/target/cxf-jaxb-1.0-SNAPSHOT.jar `
-  --output ..\eam-kmp-modular\eam-wire\src\commonMain\kotlin\com\example\kotlin_cern_light_offline_rewrite\network\generated-sources `
+  --output ..\eam-kmp-modular\eam-wire\src\commonMain\kotlin\com\sebcaceres\kmp_eam\network\generated-sources `
   --package-suffix kt
 ```
 
@@ -214,14 +214,14 @@ java -jar jaxb2xmlutil-generator/target/jaxb2xmlutil-generator-1.0-SNAPSHOT-all.
 
 **Windows PowerShell:**
 ```powershell
-$dst = "..\eam-kmp-modular\eam-wire\src\commonMain\kotlin\com\example\kotlin_cern_light_offline_rewrite\network\generated-sources"
+$dst = "..\eam-kmp-modular\eam-wire\src\commonMain\kotlin\com\sebcaceres\kmp_eam\network\generated-sources"
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 Copy-Item -Recurse -Force "jaxb2xmlutil-models\target\generated-sources\kotlin\*" $dst
 ```
 
 **macOS / Linux:**
 ```bash
-DST="../eam-kmp-modular/eam-wire/src/commonMain/kotlin/com/example/kotlin_cern_light_offline_rewrite/network/generated-sources"
+DST="../eam-kmp-modular/eam-wire/src/commonMain/kotlin/com/sebcaceres/kmp_eam/network/generated-sources"
 mkdir -p "$DST"
 cp -R jaxb2xmlutil-models/target/generated-sources/kotlin/* "$DST/"
 ```
